@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: chatgpt-logger-config
+  labels:
+    app: chatgpt-logger
+data:
+  application-openshift.properties: |
+    # Server-Konfiguration
+    server.port=8080
+    server.address=0.0.0.0
+    
+    # Anwendungsname
+    spring.application.name=ChatGPT Logger
+    
+    # Thymeleaf-Konfiguration
+    spring.thymeleaf.cache=true
+    spring.thymeleaf.prefix=classpath:/templates/
+    spring.thymeleaf.suffix=.html
+    spring.thymeleaf.mode=HTML
+    
+    # Datenbank-Konfiguration
+    spring.datasource.url=jdbc:h2:file:/opt/app-root/src/data/chatgpt-logger-db
+    spring.datasource.driverClassName=org.h2.Driver
+    spring.datasource.username=sa
+    spring.datasource.password=password
+    spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+    spring.jpa.hibernate.ddl-auto=update
+    spring.jpa.show-sql=false
+    
+    # H2 Konsole (aktivieren nur für Entwicklung)
+    spring.h2.console.enabled=false
+    
+    # Aktuator für Health Checks
+    management.endpoints.web.exposure.include=health,info
+    management.endpoint.health.probes.enabled=true
+    management.health.livenessState.enabled=true
+    management.health.readinessState.enabled=true
+    
+    # Logging-Konfiguration
+    logging.level.root=INFO
+    logging.level.com.chatgpt.logger=INFO
