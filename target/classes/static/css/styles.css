@@ -1,0 +1,64 @@
+/* Allgemeine Stile */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+/* Karten-Stile */
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Chat-Einträge Stile */
+.accordion-button:not(.collapsed) {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: rgba(13, 110, 253, 0.25);
+}
+
+.accordion-button::after {
+    background-size: 16px;
+}
+
+/* Formular-Stile */
+textarea.form-control {
+    resize: vertical;
+}
+
+/* Textbeschränkung für lange Texte in Karten */
+.text-truncate {
+    max-width: 300px;
+}
+
+/* Footer-Stile */
+footer {
+    margin-top: 3rem;
+    border-top: 1px solid #e9ecef;
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+/* Allgemeine Farben und Stil-Anpassungen */
+.bg-light {
+    background-color: #f8f9fa !important;
+}

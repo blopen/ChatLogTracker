@@ -1,16 +1,25 @@
 #!/bin/bash
 
-# Create necessary directories
-mkdir -p target/classes
+# Check if Maven is installed
+if ! command -v mvn &> /dev/null; then
+    echo "Maven is not installed. Installing Maven..."
+    # This is a simplified approach; in a real environment you might want a more comprehensive installation
+    if command -v apt-get &> /dev/null; then
+        apt-get update && apt-get install -y maven
+    else
+        echo "Could not install Maven. Please install it manually."
+        exit 1
+    fi
+fi
 
-# Compile all Java files
-javac -d target/classes src/main/java/com/chatgpt/logger/**/*.java
+echo "Building the application with Maven..."
+mvn clean package -DskipTests
 
-# Check if compilation was successful
+# Check if the build was successful
 if [ $? -eq 0 ]; then
-    echo "Compilation successful. Running application..."
-    # Run the application
-    java -cp target/classes com.chatgpt.logger.Main
+    echo "Build successful. Running application..."
+    # Run the Spring Boot application
+    java -jar target/logger-1.0-SNAPSHOT.jar
 else
-    echo "Compilation failed."
+    echo "Build failed."
 fi

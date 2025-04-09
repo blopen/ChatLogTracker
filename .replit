@@ -27,6 +27,10 @@ args = "ChatGPT Logger"
 task = "workflow.run"
 args = "Java Swing Application"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "ChatGPT Logger Web"
+
 [[workflows.workflow]]
 name = "Java Application"
 author = "agent"
@@ -85,5 +89,24 @@ task = "packager.installForAll"
 task = "shell.exec"
 args = "cd src && javac -d ../out com/chatgpt/logger/Main.java com/chatgpt/logger/ui/MainUI.java com/chatgpt/logger/ui/LogEntryCell.java com/chatgpt/logger/model/ChatEntry.java com/chatgpt/logger/model/ChatLog.java com/chatgpt/logger/service/LogService.java com/chatgpt/logger/util/FileUtil.java && cd .. && java -cp out com.chatgpt.logger.Main"
 
+[[workflows.workflow]]
+name = "ChatGPT Logger Web"
+author = "agent"
+
+[workflows.workflow.metadata]
+agentRequireRestartOnSave = false
+
+[[workflows.workflow.tasks]]
+task = "packager.installForAll"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "java -jar target/logger-1.0-SNAPSHOT.jar"
+waitForPort = 5000
+
 [deployment]
 run = ["sh", "-c", "cd src && javac -d ../out com/chatgpt/logger/Main.java com/chatgpt/logger/ui/MainUI.java com/chatgpt/logger/ui/LogEntryCell.java com/chatgpt/logger/model/ChatEntry.java com/chatgpt/logger/model/ChatLog.java com/chatgpt/logger/service/LogService.java com/chatgpt/logger/util/FileUtil.java && cd .. && java -cp out com.chatgpt.logger.Main"]
+
+[[ports]]
+localPort = 5000
+externalPort = 80
