@@ -1,56 +1,34 @@
 package com.chatgpt.logger.web.service;
 
+import com.chatgpt.logger.web.entity.ChatEntryEntity;
+import com.chatgpt.logger.web.entity.ChatLogEntity;
 import com.chatgpt.logger.web.model.ChatEntry;
 import com.chatgpt.logger.web.model.ChatLog;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.chatgpt.logger.web.repository.ChatEntryRepository;
+import com.chatgpt.logger.web.repository.ChatLogRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.PostConstruct;
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
- * Service zum Verwalten von Chat-Protokollen.
+ * Service zum Verwalten von Chat-Protokollen mit JPA-Datenbankunterstützung.
  * Bietet Funktionen zum Erstellen, Laden, Speichern und Löschen von Protokollen.
  */
 @Service
 public class WebLogService {
     
-    private static final String LOGS_DIRECTORY = "logs";
-    private static final String FILE_EXTENSION = ".json";
+    @Autowired
+    private ChatLogRepository chatLogRepository;
     
-    private final ObjectMapper objectMapper;
-    private List<ChatLog> chatLogs;
-    
-    /**
-     * Erstellt eine neue Instanz des LogService.
-     */
-    public WebLogService() {
-        this.objectMapper = new ObjectMapper();
-        this.objectMapper.registerModule(new JavaTimeModule());
-        this.chatLogs = new ArrayList<>();
-    }
-    
-    /**
-     * Initialisiert den Service nach der Erstellung.
-     * Lädt alle vorhandenen Chat-Protokolle aus dem Dateisystem.
-     */
-    @PostConstruct
-    public void init() {
-        try {
-            loadAllLogs();
-        } catch (IOException e) {
-            System.err.println("Konnte Chat-Protokolle nicht laden: " + e.getMessage());
-        }
-    }
+    @Autowired
+    private ChatEntryRepository chatEntryRepository;
     
     /**
      * Erstellt ein neues Chat-Protokoll mit dem angegebenen Namen.
@@ -58,15 +36,21 @@ public class WebLogService {
      * @param name Der Name des zu erstellenden Protokolls
      * @return Das erstellte Protokoll
      */
+    @Transactional
     public ChatLog createNewLog(String name) {
-        ChatLog log = new ChatLog(name);
-        chatLogs.add(log);
-        try {
-            saveLog(log);
-        } catch (IOException e) {
-            System.err.println("Konnte neues Protokoll nicht speichern: " + e.getMessage());
-        }
-        return log;
+        ChatLog newLog = new ChatLog(name);
+        
+        // Entity für die Datenbank erstellen
+        ChatLogEntity entity = new ChatLogEntity(
+                newLog.getId(),
+                newLog.getName(),
+                newLog.getCreatedAt()
+        );
+        
+        // In Datenbank speichern
+        chatLogRepository.save(entity);
+        
+        return newLog;
     }
     
     /**
@@ -76,27 +60,46 @@ public class WebLogService {
      * @param entry Der zu speichernde Chat-Eintrag
      * @return Das aktualisierte Protokoll oder null, wenn kein Protokoll mit der angegebenen ID gefunden wurde
      */
+    @Transactional
     public ChatLog addEntryToLog(String logId, ChatEntry entry) {
-        ChatLog log = findLogById(logId);
-        if (log != null && entry != null) {
-            log.addEntry(entry);
-            try {
-                saveLog(log);
-            } catch (IOException e) {
-                System.err.println("Konnte aktualisierten Eintrag nicht speichern: " + e.getMessage());
-            }
-            return log;
+        if (logId == null || entry == null) {
+            return null;
         }
-        return null;
+        
+        // Protokoll in der Datenbank suchen
+        Optional<ChatLogEntity> optLogEntity = chatLogRepository.findByExternalId(logId);
+        if (optLogEntity.isEmpty()) {
+            return null;
+        }
+        
+        ChatLogEntity logEntity = optLogEntity.get();
+        
+        // Neuen Eintrag in der Datenbank erstellen
+        ChatEntryEntity entryEntity = new ChatEntryEntity(
+                entry.getInput(),
+                entry.getOutput(),
+                entry.getTimestamp(),
+                logEntity
+        );
+        
+        // Eintrag speichern
+        chatEntryRepository.save(entryEntity);
+        
+        // Aktualisiertes Protokoll zurückgeben
+        return convertToModel(logEntity);
     }
     
     /**
      * Gibt alle Chat-Protokolle zurück.
      * 
-     * @return Eine unveränderbare Liste aller Chat-Protokolle
+     * @return Eine Liste aller Chat-Protokolle
      */
+    @Transactional(readOnly = true)
     public List<ChatLog> getAllLogs() {
-        return Collections.unmodifiableList(chatLogs);
+        List<ChatLogEntity> entities = chatLogRepository.findAll();
+        return entities.stream()
+                .map(this::convertToModel)
+                .collect(Collectors.toList());
     }
     
     /**
@@ -105,14 +108,14 @@ public class WebLogService {
      * @param id Die ID des zu findenden Protokolls
      * @return Das Protokoll mit der angegebenen ID oder null, wenn keines gefunden wurde
      */
+    @Transactional(readOnly = true)
     public ChatLog findLogById(String id) {
         if (id == null) {
             return null;
         }
-        return chatLogs.stream()
-                .filter(log -> id.equals(log.getId()))
-                .findFirst()
-                .orElse(null);
+        
+        Optional<ChatLogEntity> optEntity = chatLogRepository.findByExternalId(id);
+        return optEntity.map(this::convertToModel).orElse(null);
     }
     
     /**
@@ -121,77 +124,66 @@ public class WebLogService {
      * @param id Die ID des zu löschenden Protokolls
      * @return true, wenn das Protokoll erfolgreich gelöscht wurde, andernfalls false
      */
+    @Transactional
     public boolean deleteLog(String id) {
-        ChatLog log = findLogById(id);
-        if (log != null) {
-            chatLogs.remove(log);
-            try {
-                Files.deleteIfExists(getLogFilePath(log));
-                return true;
-            } catch (IOException e) {
-                System.err.println("Konnte Protokolldatei nicht löschen: " + e.getMessage());
-            }
+        if (id == null) {
+            return false;
         }
+        
+        Optional<ChatLogEntity> optEntity = chatLogRepository.findByExternalId(id);
+        if (optEntity.isPresent()) {
+            chatLogRepository.delete(optEntity.get());
+            return true;
+        }
+        
         return false;
     }
     
     /**
-     * Speichert ein Chat-Protokoll auf der Festplatte.
+     * Konvertiert eine ChatLogEntity in ein ChatLog-Modellobjekt.
      * 
-     * @param log Das zu speichernde Protokoll
-     * @throws IOException Wenn beim Speichern ein Fehler auftritt
+     * @param entity Die zu konvertierende Entity
+     * @return Das konvertierte Modellobjekt
      */
-    private void saveLog(ChatLog log) throws IOException {
-        if (log == null) {
-            return;
+    private ChatLog convertToModel(ChatLogEntity entity) {
+        if (entity == null) {
+            return null;
         }
         
-        File directory = new File(LOGS_DIRECTORY);
-        if (!directory.exists() && !directory.mkdirs()) {
-            throw new IOException("Konnte Protokollverzeichnis nicht erstellen");
-        }
+        ChatLog log = new ChatLog(entity.getName());
+        log.setId(entity.getExternalId());
+        log.setCreatedAt(entity.getCreatedAt());
         
-        Path filePath = getLogFilePath(log);
-        objectMapper.writeValue(filePath.toFile(), log);
+        // Lade alle Einträge für dieses Protokoll
+        List<ChatEntryEntity> entryEntities = chatEntryRepository.findByChatLogExternalIdOrderByTimestampAsc(entity.getExternalId());
+        
+        // Konvertiere die Einträge in Modellobjekte
+        List<ChatEntry> entries = entryEntities.stream()
+                .map(this::convertToModel)
+                .collect(Collectors.toList());
+        
+        // Setze die Einträge im Protokoll
+        log.setEntries(entries);
+        
+        return log;
     }
     
     /**
-     * Lädt alle Chat-Protokolle aus dem Dateisystem.
+     * Konvertiert eine ChatEntryEntity in ein ChatEntry-Modellobjekt.
      * 
-     * @throws IOException Wenn beim Laden ein Fehler auftritt
+     * @param entity Die zu konvertierende Entity
+     * @return Das konvertierte Modellobjekt
      */
-    private void loadAllLogs() throws IOException {
-        File directory = new File(LOGS_DIRECTORY);
-        if (!directory.exists() && !directory.mkdirs()) {
-            throw new IOException("Konnte Protokollverzeichnis nicht erstellen");
+    private ChatEntry convertToModel(ChatEntryEntity entity) {
+        if (entity == null) {
+            return null;
         }
         
-        List<ChatLog> loadedLogs = new ArrayList<>();
+        ChatEntry entry = new ChatEntry();
+        entry.setInput(entity.getInput());
+        entry.setOutput(entity.getOutput());
+        entry.setTimestamp(entity.getTimestamp());
         
-        if (directory.exists() && directory.isDirectory()) {
-            File[] files = directory.listFiles((dir, name) -> name.endsWith(FILE_EXTENSION));
-            if (files != null) {
-                for (File file : files) {
-                    try {
-                        ChatLog log = objectMapper.readValue(file, ChatLog.class);
-                        loadedLogs.add(log);
-                    } catch (IOException e) {
-                        System.err.println("Konnte Protokoll nicht laden: " + file.getName() + " - " + e.getMessage());
-                    }
-                }
-            }
-        }
-        
-        this.chatLogs = loadedLogs;
-    }
-    
-    /**
-     * Gibt den Dateipfad für ein Chat-Protokoll zurück.
-     * 
-     * @param log Das Chat-Protokoll
-     * @return Der Pfad zur JSON-Datei für das Protokoll
-     */
-    private Path getLogFilePath(ChatLog log) {
-        return Paths.get(LOGS_DIRECTORY, log.getId() + FILE_EXTENSION);
+        return entry;
     }
 }
