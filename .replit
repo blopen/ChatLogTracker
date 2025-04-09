@@ -1,4 +1,4 @@
-modules = ["java"]
+modules = ["java", "java-17", "openjdk-17"]
 
 [nix]
 channel = "stable-24_05"
@@ -18,6 +18,10 @@ args = "Java Application"
 [[workflows.workflow.tasks]]
 task = "workflow.run"
 args = "run_java_app"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "ChatGPT Logger"
 
 [[workflows.workflow]]
 name = "Java Application"
@@ -47,6 +51,21 @@ task = "packager.installForAll"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "cd ${REPL_HOME} && javac -d target/classes src/main/java/com/chatgpt/logger/**/*.java && java -cp target/classes com.chatgpt.logger.Main"
+
+[[workflows.workflow]]
+name = "ChatGPT Logger"
+author = "agent"
+
+[workflows.workflow.metadata]
+agentRequireRestartOnSave = false
+
+[[workflows.workflow.tasks]]
+task = "packager.installForAll"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd ${REPL_HOME} && ./run.sh"
+waitForPort = 5000
 
 [deployment]
 run = ["sh", "-c", "cd src && javac -d ../out com/chatgpt/logger/Main.java com/chatgpt/logger/ui/MainUI.java com/chatgpt/logger/ui/LogEntryCell.java com/chatgpt/logger/model/ChatEntry.java com/chatgpt/logger/model/ChatLog.java com/chatgpt/logger/service/LogService.java com/chatgpt/logger/util/FileUtil.java && cd .. && java -cp out com.chatgpt.logger.Main"]

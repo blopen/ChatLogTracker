@@ -1,12 +1,15 @@
 package com.chatgpt.logger.model;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
 /**
  * Represents a single chat interaction with input and output.
  */
-public class ChatEntry {
+public class ChatEntry implements Serializable {
+    private static final long serialVersionUID = 1L;
+    
     private String input;
     private String output;
     private LocalDateTime timestamp;
