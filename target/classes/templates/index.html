@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(title='Protokollübersicht', ~{::div})}">
+<body>
+    <div>
+        <h1 class="mb-4">ChatGPT Protokolle</h1>
+        
+        <div class="mb-4">
+            <a th:href="@{/log/new}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Neues Protokoll erstellen
+            </a>
+        </div>
+        
+        <div th:if="${logs.empty}" class="alert alert-info">
+            Keine Protokolle gefunden. Erstellen Sie ein neues Protokoll, um loszulegen.
+        </div>
+        
+        <div th:unless="${logs.empty}" class="row row-cols-1 row-cols-md-3 g-4">
+            <div th:each="log : ${logs}" class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${log.name}">Protokollname</h5>
+                        <p class="card-text">
+                            <small class="text-muted" th:text="'Erstellt am ' + ${#temporals.format(log.createdAt, 'dd.MM.yyyy HH:mm')}">Erstelldatum</small>
+                        </p>
+                        <p class="card-text" th:text="${log.entryCount} + ' Einträge'">Anzahl Einträge</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0">
+                        <div class="d-flex justify-content-between">
+                            <a th:href="@{/log/{id}(id=${log.id})}" class="btn btn-sm btn-outline-primary">
+                                Ansehen
+                            </a>
+                            <form th:action="@{/log/{id}/delete(id=${log.id})}" method="post" 
+                                  onsubmit="return confirm('Sind Sie sicher, dass Sie dieses Protokoll löschen möchten?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Löschen</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

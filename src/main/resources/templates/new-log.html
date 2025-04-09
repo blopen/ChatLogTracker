@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(title='Neues Protokoll', ~{::div})}">
+<body>
+    <div>
+        <h1 class="mb-4">Neues Protokoll erstellen</h1>
+        
+        <div th:if="${param.error == 'empty'}" class="alert alert-danger">
+            Bitte geben Sie einen Namen für das Protokoll ein.
+        </div>
+        
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form th:action="@{/log/create}" method="post">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Protokollname</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               placeholder="z.B. Mein ChatGPT Protokoll" required>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <a th:href="@{/}" class="btn btn-outline-secondary">Abbrechen</a>
+                        <button type="submit" class="btn btn-primary">Erstellen</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

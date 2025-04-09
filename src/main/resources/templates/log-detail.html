@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(title=${log.name}, ~{::div})}">
+<body>
+    <div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 th:text="${log.name}">Protokollname</h1>
+            <a th:href="@{/}" class="btn btn-outline-secondary">
+                Zurück zur Übersicht
+            </a>
+        </div>
+        
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Neuen Eintrag hinzufügen</h5>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/log/{id}/add(id=${log.id})}" method="post">
+                    <div class="mb-3">
+                        <label for="input" class="form-label">Benutzer-Eingabe</label>
+                        <textarea class="form-control" id="input" name="input" rows="3" 
+                                  placeholder="Was haben Sie ChatGPT gefragt?" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="output" class="form-label">ChatGPT-Antwort</label>
+                        <textarea class="form-control" id="output" name="output" rows="5" 
+                                  placeholder="Was hat ChatGPT geantwortet?"></textarea>
+                    </div>
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-primary">Eintrag speichern</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div th:if="${log.entries.empty}" class="alert alert-info">
+            Keine Einträge in diesem Protokoll. Fügen Sie oben einen neuen Eintrag hinzu.
+        </div>
+        
+        <div th:unless="${log.entries.empty}">
+            <h2 class="mb-3">Protokolleinträge</h2>
+            
+            <div class="accordion" id="entriesAccordion">
+                <div th:each="entry, stat : ${log.entries}" class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                th:data-bs-target="'#entry' + ${stat.index}" th:aria-expanded="${stat.first}"
+                                th:aria-controls="'entry' + ${stat.index}">
+                            <span th:text="${#temporals.format(entry.timestamp, 'dd.MM.yyyy HH:mm')}">Datum</span>
+                            <span class="ms-3 text-truncate" th:text="${entry.input}">Benutzer-Eingabe</span>
+                        </button>
+                    </h2>
+                    <div th:id="'entry' + ${stat.index}" class="accordion-collapse collapse" 
+                         th:classappend="${stat.first ? 'show' : ''}"
+                         data-bs-parent="#entriesAccordion">
+                        <div class="accordion-body">
+                            <div class="mb-3">
+                                <h5>Benutzer-Eingabe:</h5>
+                                <div class="p-3 bg-light rounded" style="white-space: pre-wrap;" th:text="${entry.input}">
+                                    Benutzer-Eingabe
+                                </div>
+                            </div>
+                            <div>
+                                <h5>ChatGPT-Antwort:</h5>
+                                <div class="p-3 bg-light rounded" style="white-space: pre-wrap;" th:text="${entry.output}">
+                                    ChatGPT-Antwort
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
