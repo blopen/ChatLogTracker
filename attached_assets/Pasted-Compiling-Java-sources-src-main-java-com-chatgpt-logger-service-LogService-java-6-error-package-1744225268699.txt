@@ -1,0 +1,430 @@
+Compiling Java sources...
+src/main/java/com/chatgpt/logger/service/LogService.java:6: error: package org.springframework.stereotype does not exist
+import org.springframework.stereotype.Service;
+                                     ^
+src/main/java/com/chatgpt/logger/service/LogService.java:15: error: cannot find symbol
+@Service
+ ^
+  symbol: class Service
+src/main/java/com/chatgpt/logger/model/ChatLog.java:3: error: package com.fasterxml.jackson.annotation does not exist
+import com.fasterxml.jackson.annotation.JsonFormat;
+                                       ^
+src/main/java/com/chatgpt/logger/model/ChatLog.java:4: error: package com.fasterxml.jackson.annotation does not exist
+import com.fasterxml.jackson.annotation.JsonIgnore;
+                                       ^
+src/main/java/com/chatgpt/logger/model/ChatLog.java:5: error: package com.fasterxml.jackson.annotation does not exist
+import com.fasterxml.jackson.annotation.JsonProperty;
+                                       ^
+src/main/java/com/chatgpt/logger/model/ChatEntry.java:3: error: package com.fasterxml.jackson.annotation does not exist
+import com.fasterxml.jackson.annotation.JsonFormat;
+                                       ^
+src/main/java/com/chatgpt/logger/model/ChatEntry.java:4: error: package com.fasterxml.jackson.annotation does not exist
+import com.fasterxml.jackson.annotation.JsonProperty;
+                                       ^
+src/main/java/com/chatgpt/logger/util/FileUtil.java:4: error: package com.fasterxml.jackson.core.type does not exist
+import com.fasterxml.jackson.core.type.TypeReference;
+                                      ^
+src/main/java/com/chatgpt/logger/util/FileUtil.java:5: error: package com.fasterxml.jackson.databind does not exist
+import com.fasterxml.jackson.databind.ObjectMapper;
+                                     ^
+src/main/java/com/chatgpt/logger/util/FileUtil.java:6: error: package com.fasterxml.jackson.databind does not exist
+import com.fasterxml.jackson.databind.SerializationFeature;
+                                     ^
+src/main/java/com/chatgpt/logger/util/FileUtil.java:7: error: package com.fasterxml.jackson.datatype.jsr310 does not exist
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+                                            ^
+src/main/java/com/chatgpt/logger/util/FileUtil.java:8: error: package org.springframework.stereotype does not exist
+import org.springframework.stereotype.Component;
+                                     ^
+src/main/java/com/chatgpt/logger/util/FileUtil.java:21: error: cannot find symbol
+@Component
+ ^
+  symbol: class Component
+src/main/java/com/chatgpt/logger/util/FileUtil.java:25: error: cannot find symbol
+    private final ObjectMapper objectMapper;
+                  ^
+  symbol:   class ObjectMapper
+  location: class FileUtil
+src/main/java/com/chatgpt/logger/api/LoggingController.java:6: error: package io.swagger.v3.oas.annotations does not exist
+import io.swagger.v3.oas.annotations.Operation;
+                                    ^
+src/main/java/com/chatgpt/logger/api/LoggingController.java:7: error: package io.swagger.v3.oas.annotations does not exist
+import io.swagger.v3.oas.annotations.Parameter;
+                                    ^
+src/main/java/com/chatgpt/logger/api/LoggingController.java:8: error: package io.swagger.v3.oas.annotations.media does not exist
+import io.swagger.v3.oas.annotations.media.Content;
+                                          ^
+src/main/java/com/chatgpt/logger/api/LoggingController.java:9: error: package io.swagger.v3.oas.annotations.media does not exist
+import io.swagger.v3.oas.annotations.media.Schema;
+                                          ^
+src/main/java/com/chatgpt/logger/api/LoggingController.java:10: error: package io.swagger.v3.oas.annotations.responses does not exist
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+                                              ^
+src/main/java/com/chatgpt/logger/api/LoggingController.java:11: error: package io.swagger.v3.oas.annotations.tags does not exist
+import io.swagger.v3.oas.annotations.tags.Tag;
+                                         ^
+src/main/java/com/chatgpt/logger/api/LoggingController.java:12: error: package org.springframework.beans.factory.annotation does not exist
+import org.springframework.beans.factory.annotation.Autowired;
+                                                   ^
+src/main/java/com/chatgpt/logger/api/LoggingController.java:13: error: package org.springframework.http does not exist
+import org.springframework.http.HttpStatus;
+                               ^
+src/main/java/com/chatgpt/logger/api/LoggingController.java:14: error: package org.springframework.http does not exist
+import org.springframework.http.MediaType;
+                               ^
+src/main/java/com/chatgpt/logger/api/LoggingController.java:15: error: package org.springframework.http does not exist
+import org.springframework.http.ResponseEntity;
+                               ^
+src/main/java/com/chatgpt/logger/api/LoggingController.java:24: error: cannot find symbol
+@RestController
+ ^
+  symbol: class RestController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:25: error: cannot find symbol
+@RequestMapping("/api/logs")
+ ^
+  symbol: class RequestMapping
+src/main/java/com/chatgpt/logger/api/LoggingController.java:26: error: cannot find symbol
+@Tag(name = "Chat Logging API", description = "API for managing ChatGPT conversation logs")
+ ^
+  symbol: class Tag
+src/main/java/com/chatgpt/logger/api/LoggingController.java:38: error: cannot find symbol
+    public ResponseEntity<List<ChatLog>> getAllLogs() {
+           ^
+  symbol:   class ResponseEntity
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:44: error: cannot find symbol
+    public ResponseEntity<ChatLog> createLog(
+           ^
+  symbol:   class ResponseEntity
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:53: error: cannot find symbol
+    public ResponseEntity<ChatLog> getLog(
+           ^
+  symbol:   class ResponseEntity
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:63: error: cannot find symbol
+    public ResponseEntity<Void> deleteLog(
+           ^
+  symbol:   class ResponseEntity
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:75: error: cannot find symbol
+    public ResponseEntity<List<ChatEntry>> getAllEntries(
+           ^
+  symbol:   class ResponseEntity
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:89: error: cannot find symbol
+    public ResponseEntity<ChatEntry> addEntry(
+           ^
+  symbol:   class ResponseEntity
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:107: error: cannot find symbol
+    public ResponseEntity<Map<String, Object>> getStats() {
+           ^
+  symbol:   class ResponseEntity
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:16: error: package org.springframework.web.bind.annotation does not exist
+import org.springframework.web.bind.annotation.*;
+^
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:3: error: package org.springframework.context.annotation does not exist
+import org.springframework.context.annotation.Bean;
+                                             ^
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:4: error: package org.springframework.context.annotation does not exist
+import org.springframework.context.annotation.Configuration;
+                                             ^
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:5: error: package org.springframework.web.servlet.config.annotation does not exist
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+                                                        ^
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:6: error: package org.springframework.web.servlet.config.annotation does not exist
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
+                                                        ^
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:7: error: package org.springframework.web.servlet.config.annotation does not exist
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+                                                        ^
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:8: error: package io.swagger.v3.oas.models does not exist
+import io.swagger.v3.oas.models.OpenAPI;
+                               ^
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:9: error: package io.swagger.v3.oas.models.info does not exist
+import io.swagger.v3.oas.models.info.Info;
+                                    ^
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:10: error: package io.swagger.v3.oas.models.info does not exist
+import io.swagger.v3.oas.models.info.Contact;
+                                    ^
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:11: error: package io.swagger.v3.oas.models.servers does not exist
+import io.swagger.v3.oas.models.servers.Server;
+                                       ^
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:20: error: cannot find symbol
+public class SpringConfig implements WebMvcConfigurer {
+                                     ^
+  symbol: class WebMvcConfigurer
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:18: error: cannot find symbol
+@Configuration
+ ^
+  symbol: class Configuration
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:19: error: cannot find symbol
+@EnableWebMvc
+ ^
+  symbol: class EnableWebMvc
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:26: error: cannot find symbol
+    public void addCorsMappings(CorsRegistry registry) {
+                                ^
+  symbol:   class CorsRegistry
+  location: class SpringConfig
+src/main/java/com/chatgpt/logger/config/SpringConfig.java:38: error: cannot find symbol
+    public OpenAPI customOpenAPI() {
+           ^
+  symbol:   class OpenAPI
+  location: class SpringConfig
+src/main/java/com/chatgpt/logger/model/ChatLog.java:18: error: cannot find symbol
+    @JsonProperty("id")
+     ^
+  symbol:   class JsonProperty
+  location: class ChatLog
+src/main/java/com/chatgpt/logger/model/ChatLog.java:21: error: cannot find symbol
+    @JsonProperty("name")
+     ^
+  symbol:   class JsonProperty
+  location: class ChatLog
+src/main/java/com/chatgpt/logger/model/ChatLog.java:24: error: cannot find symbol
+    @JsonProperty("createdAt")
+     ^
+  symbol:   class JsonProperty
+  location: class ChatLog
+src/main/java/com/chatgpt/logger/model/ChatLog.java:25: error: cannot find symbol
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
+     ^
+  symbol:   class JsonFormat
+  location: class ChatLog
+src/main/java/com/chatgpt/logger/model/ChatLog.java:25: error: package JsonFormat does not exist
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
+                                  ^
+src/main/java/com/chatgpt/logger/model/ChatLog.java:28: error: cannot find symbol
+    @JsonProperty("entries")
+     ^
+  symbol:   class JsonProperty
+  location: class ChatLog
+src/main/java/com/chatgpt/logger/model/ChatLog.java:76: error: cannot find symbol
+    @JsonIgnore
+     ^
+  symbol:   class JsonIgnore
+  location: class ChatLog
+src/main/java/com/chatgpt/logger/model/ChatEntry.java:14: error: cannot find symbol
+    @JsonProperty("input")
+     ^
+  symbol:   class JsonProperty
+  location: class ChatEntry
+src/main/java/com/chatgpt/logger/model/ChatEntry.java:17: error: cannot find symbol
+    @JsonProperty("output")
+     ^
+  symbol:   class JsonProperty
+  location: class ChatEntry
+src/main/java/com/chatgpt/logger/model/ChatEntry.java:20: error: cannot find symbol
+    @JsonProperty("timestamp")
+     ^
+  symbol:   class JsonProperty
+  location: class ChatEntry
+src/main/java/com/chatgpt/logger/model/ChatEntry.java:21: error: cannot find symbol
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
+     ^
+  symbol:   class JsonFormat
+  location: class ChatEntry
+src/main/java/com/chatgpt/logger/model/ChatEntry.java:21: error: package JsonFormat does not exist
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
+                                  ^
+src/main/java/com/chatgpt/logger/api/LoggingController.java:31: error: cannot find symbol
+    @Autowired
+     ^
+  symbol:   class Autowired
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:36: error: cannot find symbol
+    @Operation(summary = "Get all chat logs", description = "Retrieves all chat logs with their metadata")
+     ^
+  symbol:   class Operation
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:37: error: cannot find symbol
+    @GetMapping(produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+     ^
+  symbol:   class GetMapping
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:37: error: cannot find symbol
+    @GetMapping(produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                             ^
+  symbol:   variable MediaType
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:37: error: cannot find symbol
+    @GetMapping(produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                                                               ^
+  symbol:   variable MediaType
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:45: error: cannot find symbol
+            @Parameter(description = "Optional name for the new log")
+             ^
+  symbol:   class Parameter
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:46: error: cannot find symbol
+            @RequestParam(required = false) String name) {
+             ^
+  symbol:   class RequestParam
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:42: error: cannot find symbol
+    @Operation(summary = "Create a new chat log", description = "Creates a new empty chat log")
+     ^
+  symbol:   class Operation
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:43: error: cannot find symbol
+    @PostMapping(produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+     ^
+  symbol:   class PostMapping
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:43: error: cannot find symbol
+    @PostMapping(produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                              ^
+  symbol:   variable MediaType
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:43: error: cannot find symbol
+    @PostMapping(produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                                                                ^
+  symbol:   variable MediaType
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:54: error: cannot find symbol
+            @Parameter(description = "ID of the chat log to retrieve", required = true)
+             ^
+  symbol:   class Parameter
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:55: error: cannot find symbol
+            @PathVariable("id") String id) {
+             ^
+  symbol:   class PathVariable
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:51: error: cannot find symbol
+    @Operation(summary = "Get a chat log by ID", description = "Retrieves a specific chat log by its ID")
+     ^
+  symbol:   class Operation
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:52: error: cannot find symbol
+    @GetMapping(value = "/{id}", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+     ^
+  symbol:   class GetMapping
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:52: error: cannot find symbol
+    @GetMapping(value = "/{id}", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                                              ^
+  symbol:   variable MediaType
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:52: error: cannot find symbol
+    @GetMapping(value = "/{id}", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                                                                                ^
+  symbol:   variable MediaType
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:64: error: cannot find symbol
+            @Parameter(description = "ID of the log to delete", required = true)
+             ^
+  symbol:   class Parameter
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:65: error: cannot find symbol
+            @PathVariable("id") String id) {
+             ^
+  symbol:   class PathVariable
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:61: error: cannot find symbol
+    @Operation(summary = "Delete a chat log", description = "Deletes a chat log by its ID")
+     ^
+  symbol:   class Operation
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:62: error: cannot find symbol
+    @DeleteMapping("/{id}")
+     ^
+  symbol:   class DeleteMapping
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:76: error: cannot find symbol
+            @Parameter(description = "Optional log ID to filter entries by")
+             ^
+  symbol:   class Parameter
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:77: error: cannot find symbol
+            @RequestParam(required = false) String logId) {
+             ^
+  symbol:   class RequestParam
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:73: error: cannot find symbol
+    @Operation(summary = "Get all chat entries", description = "Retrieves all chat entries across all logs or from a specific log")
+     ^
+  symbol:   class Operation
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:74: error: cannot find symbol
+    @GetMapping(value = "/entries", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+     ^
+  symbol:   class GetMapping
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:74: error: cannot find symbol
+    @GetMapping(value = "/entries", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                                                 ^
+  symbol:   variable MediaType
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:74: error: cannot find symbol
+    @GetMapping(value = "/entries", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                                                                                   ^
+  symbol:   variable MediaType
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:90: error: cannot find symbol
+            @Parameter(description = "Chat entry to add", required = true)
+             ^
+  symbol:   class Parameter
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:91: error: cannot find symbol
+            @RequestBody ChatEntry entry,
+             ^
+  symbol:   class RequestBody
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:92: error: cannot find symbol
+            @Parameter(description = "Optional log ID to add the entry to")
+             ^
+  symbol:   class Parameter
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:93: error: cannot find symbol
+            @RequestParam(required = false) String logId) {
+             ^
+  symbol:   class RequestParam
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:87: error: cannot find symbol
+    @Operation(summary = "Add a new chat entry", description = "Adds a new chat entry to the active log or a specified log")
+     ^
+  symbol:   class Operation
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:88: error: cannot find symbol
+    @PostMapping(value = "/entries", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+     ^
+  symbol:   class PostMapping
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:88: error: cannot find symbol
+    @PostMapping(value = "/entries", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                                                  ^
+  symbol:   variable MediaType
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:88: error: cannot find symbol
+    @PostMapping(value = "/entries", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                                                                                    ^
+  symbol:   variable MediaType
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:105: error: cannot find symbol
+    @Operation(summary = "Get log statistics", description = "Returns statistics about chat logs")
+     ^
+  symbol:   class Operation
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:106: error: cannot find symbol
+    @GetMapping(value = "/stats", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+     ^
+  symbol:   class GetMapping
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:106: error: cannot find symbol
+    @GetMapping(value = "/stats", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                                               ^
+  symbol:   variable MediaType
+  location: class LoggingController
+src/main/java/com/chatgpt/logger/api/LoggingController.java:106: error: cannot find symbol
+    @GetMapping(value = "/stats", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+                                                                                 ^
+  symbol:   variable MediaType
+  location: class LoggingController
+100 errors
+only showing the first 100 errors, of 130 total; use -Xmaxerrs if you would like to see more
+Compilation failed. Please check the errors above.

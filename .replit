@@ -23,6 +23,10 @@ args = "run_java_app"
 task = "workflow.run"
 args = "ChatGPT Logger"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Java Swing Application"
+
 [[workflows.workflow]]
 name = "Java Application"
 author = "agent"
@@ -66,6 +70,20 @@ task = "packager.installForAll"
 task = "shell.exec"
 args = "cd ${REPL_HOME} && ./run.sh"
 waitForPort = 5000
+
+[[workflows.workflow]]
+name = "Java Swing Application"
+author = "agent"
+
+[workflows.workflow.metadata]
+agentRequireRestartOnSave = false
+
+[[workflows.workflow.tasks]]
+task = "packager.installForAll"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd src && javac -d ../out com/chatgpt/logger/Main.java com/chatgpt/logger/ui/MainUI.java com/chatgpt/logger/ui/LogEntryCell.java com/chatgpt/logger/model/ChatEntry.java com/chatgpt/logger/model/ChatLog.java com/chatgpt/logger/service/LogService.java com/chatgpt/logger/util/FileUtil.java && cd .. && java -cp out com.chatgpt.logger.Main"
 
 [deployment]
 run = ["sh", "-c", "cd src && javac -d ../out com/chatgpt/logger/Main.java com/chatgpt/logger/ui/MainUI.java com/chatgpt/logger/ui/LogEntryCell.java com/chatgpt/logger/model/ChatEntry.java com/chatgpt/logger/model/ChatLog.java com/chatgpt/logger/service/LogService.java com/chatgpt/logger/util/FileUtil.java && cd .. && java -cp out com.chatgpt.logger.Main"]
