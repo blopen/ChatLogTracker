@@ -2,7 +2,7 @@
 
 Eine Open-Source-Anwendung zum Protokollieren und Archivieren von ChatGPT-Interaktionen.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: Lopez.codes](https://img.shields.io/badge/License-Lopez.codes-blue.svg)](LICENSE)
 
 ## Funktionen
 
@@ -94,7 +94,7 @@ Wir freuen uns über Beiträge zum Projekt! Bitte lesen Sie unsere [Beitragsrich
 
 ## Lizenz
 
-Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
+Dieses Projekt steht unter der [Lopez.codes Lizenz](LICENSE). Diese Lizenz erfordert die Namensnennung von Lopez.codes bei Verwendung, Modifikation oder Deployment der Software.
 
 ## Projektstruktur
 
@@ -120,7 +120,7 @@ Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
 │           ├── static/                    # Statische Ressourcen (CSS, JS)
 │           └── templates/                 # Thymeleaf-Templates
 ├── Dockerfile             # Container-Konfiguration
-├── LICENSE                # MIT-Lizenz
+├── LICENSE                # Lopez.codes Lizenz
 ├── CONTRIBUTING.md        # Richtlinien für Beiträge
 ├── MIGRATION.md           # Anleitung zur Migration
 ├── pom.xml                # Maven-Projektkonfiguration
