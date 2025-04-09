@@ -1,6 +1,8 @@
 # ChatGPT Logger
 
-Eine Anwendung zum Protokollieren und Archivieren von ChatGPT-Interaktionen.
+Eine Open-Source-Anwendung zum Protokollieren und Archivieren von ChatGPT-Interaktionen.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Funktionen
 
@@ -82,6 +84,18 @@ Die Anwendung kann einfach auf einem Red Hat OpenShift-Cluster bereitgestellt we
 
 Detaillierte Anweisungen finden Sie in der [OpenShift Deployment-Dokumentation](openshift/README.md).
 
+## Migration auf einen anderen Server
+
+Wenn Sie die Anwendung auf einen anderen Server migrieren möchten, folgen Sie unserer detaillierten [Migrationsanleitung](MIGRATION.md).
+
+## Beitragen zum Projekt
+
+Wir freuen uns über Beiträge zum Projekt! Bitte lesen Sie unsere [Beitragsrichtlinien](CONTRIBUTING.md) für weitere Informationen.
+
+## Lizenz
+
+Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
+
 ## Projektstruktur
 
 ```
@@ -106,6 +120,9 @@ Detaillierte Anweisungen finden Sie in der [OpenShift Deployment-Dokumentation](
 │           ├── static/                    # Statische Ressourcen (CSS, JS)
 │           └── templates/                 # Thymeleaf-Templates
 ├── Dockerfile             # Container-Konfiguration
+├── LICENSE                # MIT-Lizenz
+├── CONTRIBUTING.md        # Richtlinien für Beiträge
+├── MIGRATION.md           # Anleitung zur Migration
 ├── pom.xml                # Maven-Projektkonfiguration
 └── run.sh                 # Ausführungsskript
 ```
