@@ -66,4 +66,4 @@ mvn clean install
 
 ## Lizenz
 
-Dieses Projekt steht unter der MIT-Lizenz. Alle Beiträge werden unter derselben Lizenz veröffentlicht.
+Dieses Projekt steht unter der Lopez.codes Lizenz (LoCoL). Alle Beiträge werden unter derselben Lizenz veröffentlicht. Beachten Sie, dass die Lizenz die Namensnennung von Lopez.codes als ursprünglichen Beitragenden erfordert.
