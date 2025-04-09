@@ -1,5 +1,6 @@
 package com.chatgpt.logger.model;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -9,7 +10,9 @@ import java.util.UUID;
 /**
  * Represents a log of chat interactions.
  */
-public class ChatLog {
+public class ChatLog implements Serializable {
+    private static final long serialVersionUID = 1L;
+    
     private String id;
     private String name;
     private LocalDateTime createdAt;

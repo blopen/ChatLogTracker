@@ -3,340 +3,355 @@ package com.chatgpt.logger.ui;
 import com.chatgpt.logger.model.ChatEntry;
 import com.chatgpt.logger.model.ChatLog;
 import com.chatgpt.logger.service.LogService;
-import com.chatgpt.logger.util.FileUtil;
-import javafx.application.Application;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.collections.transformation.FilteredList;
-import javafx.geometry.Insets;
-import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox;
-import javafx.stage.FileChooser;
-import javafx.stage.Stage;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Optional;
+import java.io.IOException;
+import java.util.List;
 
 /**
- * Main UI class for the ChatGPT Logger application.
+ * Main UI for the Chat Logger application.
+ * Provides a user interface for viewing, creating, and managing chat logs.
  */
-public class MainUI extends Application {
-    private static final Logger logger = LogManager.getLogger(MainUI.class);
+public class MainUI extends JFrame {
+    private static final String TITLE = "ChatGPT Logger";
+    private static final int WIDTH = 800;
+    private static final int HEIGHT = 600;
     
-    private LogService logService;
-    private ListView<ChatEntry> logListView;
-    private ObservableList<ChatEntry> logEntries;
-    private FilteredList<ChatEntry> filteredLogEntries;
-    private TextField searchField;
-    private TextArea inputArea;
-    private TextArea outputArea;
-    private TextArea selectedEntryDetailsArea;
+    private final LogService logService;
     
-    @Override
-    public void start(Stage primaryStage) {
-        logService = new LogService();
-        
-        // Initialize the main layout
-        BorderPane root = new BorderPane();
-        root.setPadding(new Insets(10));
-        
-        // Create menu bar
-        MenuBar menuBar = createMenuBar(primaryStage);
-        root.setTop(menuBar);
-        
-        // Create main content
-        SplitPane mainSplitPane = new SplitPane();
-        
-        // Left side - Log entries list and search
-        VBox leftPanel = createLeftPanel();
-        
-        // Right side - Input/Output areas and details of selected entry
-        VBox rightPanel = createRightPanel();
-        
-        mainSplitPane.getItems().addAll(leftPanel, rightPanel);
-        mainSplitPane.setDividerPositions(0.3);
-        
-        root.setCenter(mainSplitPane);
-        
-        // Create and add the bottom toolbar
-        HBox bottomBar = createBottomToolbar();
-        root.setBottom(bottomBar);
-        
-        // Setup the scene and stage
-        Scene scene = new Scene(root, 1000, 700);
-        primaryStage.setTitle("ChatGPT Logger");
-        primaryStage.setScene(scene);
-        primaryStage.show();
-        
-        logger.info("ChatGPT Logger application started successfully");
-    }
+    // UI components
+    private JComboBox<ChatLog> logSelector;
+    private JPanel logPanel;
+    private JTextField inputField;
+    private JTextArea outputField;
+    private JButton submitButton;
+    private JLabel statusLabel;
     
-    private MenuBar createMenuBar(Stage primaryStage) {
-        MenuBar menuBar = new MenuBar();
+    /**
+     * Creates and initializes the main UI.
+     * 
+     * @param logService The log service to use
+     */
+    public MainUI(LogService logService) {
+        this.logService = logService;
         
-        // File menu
-        Menu fileMenu = new Menu("File");
+        // Set up the frame
+        setTitle(TITLE);
+        setSize(WIDTH, HEIGHT);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
         
-        MenuItem newLogItem = new MenuItem("New Log");
-        newLogItem.setOnAction(e -> {
-            logService.newLog();
-            refreshLogList();
-            logger.info("New log created");
-        });
+        // Create UI components
+        createUIComponents();
         
-        MenuItem saveLogItem = new MenuItem("Save Log");
-        saveLogItem.setOnAction(e -> {
-            FileChooser fileChooser = new FileChooser();
-            fileChooser.setTitle("Save Log");
-            fileChooser.getExtensionFilters().add(
-                    new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-            File file = fileChooser.showSaveDialog(primaryStage);
-            
-            if (file != null) {
-                FileUtil.saveLogToFile(logService.getCurrentLog(), file);
-                logger.info("Log saved to file: " + file.getAbsolutePath());
+        // Load data
+        refreshLogSelector();
+        refreshLogDisplay();
+        
+        // Add window listener for cleanup
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                // Any cleanup needed before exit
             }
         });
+    }
+    
+    /**
+     * Creates and arranges all UI components.
+     */
+    private void createUIComponents() {
+        // Main panel with border layout
+        JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
+        mainPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
         
-        MenuItem loadLogItem = new MenuItem("Load Log");
-        loadLogItem.setOnAction(e -> {
-            FileChooser fileChooser = new FileChooser();
-            fileChooser.setTitle("Load Log");
-            fileChooser.getExtensionFilters().add(
-                    new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-            File file = fileChooser.showOpenDialog(primaryStage);
-            
-            if (file != null) {
-                Optional<ChatLog> loadedLog = FileUtil.loadLogFromFile(file);
-                loadedLog.ifPresent(chatLog -> {
-                    logService.setCurrentLog(chatLog);
-                    refreshLogList();
-                    logger.info("Log loaded from file: " + file.getAbsolutePath());
-                });
+        // Top panel for log selection and actions
+        JPanel topPanel = new JPanel(new BorderLayout(5, 0));
+        
+        // Log selector
+        logSelector = new JComboBox<>();
+        logSelector.setRenderer(new LogCellRenderer());
+        logSelector.addActionListener(e -> handleLogSelection());
+        
+        // Buttons panel
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        
+        JButton newLogButton = new JButton("New Log");
+        newLogButton.addActionListener(e -> createNewLog());
+        
+        JButton deleteLogButton = new JButton("Delete Log");
+        deleteLogButton.addActionListener(e -> deleteCurrentLog());
+        
+        JButton exportButton = new JButton("Export");
+        exportButton.addActionListener(e -> exportCurrentLog());
+        
+        JButton importButton = new JButton("Import");
+        importButton.addActionListener(e -> importLog());
+        
+        buttonPanel.add(newLogButton);
+        buttonPanel.add(deleteLogButton);
+        buttonPanel.add(exportButton);
+        buttonPanel.add(importButton);
+        
+        topPanel.add(new JLabel("Select Log:"), BorderLayout.WEST);
+        topPanel.add(logSelector, BorderLayout.CENTER);
+        topPanel.add(buttonPanel, BorderLayout.EAST);
+        
+        // Center panel for log display
+        logPanel = new JPanel();
+        logPanel.setLayout(new BoxLayout(logPanel, BoxLayout.Y_AXIS));
+        JScrollPane logScrollPane = new JScrollPane(logPanel);
+        logScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        
+        // Bottom panel for input
+        JPanel bottomPanel = new JPanel(new BorderLayout(5, 5));
+        
+        // Input field
+        JPanel inputPanel = new JPanel(new BorderLayout(5, 5));
+        inputPanel.setBorder(new EmptyBorder(5, 0, 5, 0));
+        inputPanel.add(new JLabel("User Input:"), BorderLayout.NORTH);
+        
+        inputField = new JTextField();
+        inputPanel.add(inputField, BorderLayout.CENTER);
+        
+        // Output field
+        JPanel outputPanel = new JPanel(new BorderLayout(5, 5));
+        outputPanel.setBorder(new EmptyBorder(5, 0, 5, 0));
+        outputPanel.add(new JLabel("ChatGPT Response:"), BorderLayout.NORTH);
+        
+        outputField = new JTextArea(5, 40);
+        outputField.setLineWrap(true);
+        outputField.setWrapStyleWord(true);
+        JScrollPane outputScrollPane = new JScrollPane(outputField);
+        outputPanel.add(outputScrollPane, BorderLayout.CENTER);
+        
+        // Submit button
+        submitButton = new JButton("Add Entry");
+        submitButton.addActionListener(e -> addNewEntry());
+        
+        JPanel buttonPanelBottom = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanelBottom.add(submitButton);
+        
+        // Status label
+        statusLabel = new JLabel("Ready");
+        statusLabel.setBorder(new EmptyBorder(5, 0, 0, 0));
+        
+        // Add all to bottom panel
+        bottomPanel.add(inputPanel, BorderLayout.NORTH);
+        bottomPanel.add(outputPanel, BorderLayout.CENTER);
+        bottomPanel.add(buttonPanelBottom, BorderLayout.EAST);
+        bottomPanel.add(statusLabel, BorderLayout.SOUTH);
+        
+        // Add panels to main panel
+        mainPanel.add(topPanel, BorderLayout.NORTH);
+        mainPanel.add(logScrollPane, BorderLayout.CENTER);
+        mainPanel.add(bottomPanel, BorderLayout.SOUTH);
+        
+        // Add main panel to frame
+        setContentPane(mainPanel);
+    }
+    
+    /**
+     * Refreshes the log selector with current logs.
+     */
+    private void refreshLogSelector() {
+        logSelector.removeAllItems();
+        for (ChatLog log : logService.getAllLogs()) {
+            logSelector.addItem(log);
+        }
+        
+        // Select the active log
+        ChatLog activeLog = logService.getActiveLog();
+        if (activeLog != null) {
+            logSelector.setSelectedItem(activeLog);
+        }
+    }
+    
+    /**
+     * Refreshes the log display with entries from the current log.
+     */
+    private void refreshLogDisplay() {
+        logPanel.removeAll();
+        
+        ChatLog currentLog = logService.getActiveLog();
+        if (currentLog != null) {
+            List<ChatEntry> entries = currentLog.getEntries();
+            if (entries.isEmpty()) {
+                JLabel emptyLabel = new JLabel("No entries in this log. Add one below.");
+                emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+                emptyLabel.setBorder(new EmptyBorder(20, 0, 0, 0));
+                logPanel.add(emptyLabel);
+            } else {
+                for (ChatEntry entry : entries) {
+                    LogEntryCell cell = new LogEntryCell(entry);
+                    cell.setMaximumSize(new Dimension(Integer.MAX_VALUE, cell.getPreferredSize().height));
+                    logPanel.add(cell);
+                    logPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+                }
             }
-        });
-        
-        MenuItem exportCsvItem = new MenuItem("Export as CSV");
-        exportCsvItem.setOnAction(e -> {
-            FileChooser fileChooser = new FileChooser();
-            fileChooser.setTitle("Export Log as CSV");
-            fileChooser.getExtensionFilters().add(
-                    new FileChooser.ExtensionFilter("CSV Files", "*.csv"));
-            File file = fileChooser.showSaveDialog(primaryStage);
-            
-            if (file != null) {
-                FileUtil.exportLogAsCsv(logService.getCurrentLog(), file);
-                logger.info("Log exported as CSV to: " + file.getAbsolutePath());
-            }
-        });
-        
-        MenuItem exitItem = new MenuItem("Exit");
-        exitItem.setOnAction(e -> {
-            primaryStage.close();
-            logger.info("Application closed");
-        });
-        
-        fileMenu.getItems().addAll(newLogItem, saveLogItem, loadLogItem, 
-                new SeparatorMenuItem(), exportCsvItem, new SeparatorMenuItem(), exitItem);
-        
-        // Help menu
-        Menu helpMenu = new Menu("Help");
-        
-        MenuItem aboutItem = new MenuItem("About");
-        aboutItem.setOnAction(e -> {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("About ChatGPT Logger");
-            alert.setHeaderText("ChatGPT Logger");
-            alert.setContentText("A simple application to log and protocol your ChatGPT interactions.");
-            alert.showAndWait();
-        });
-        
-        helpMenu.getItems().add(aboutItem);
-        
-        menuBar.getMenus().addAll(fileMenu, helpMenu);
-        return menuBar;
-    }
-    
-    private VBox createLeftPanel() {
-        VBox leftPanel = new VBox(10);
-        leftPanel.setPadding(new Insets(10));
-        
-        // Search field
-        searchField = new TextField();
-        searchField.setPromptText("Search logs...");
-        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
-            filterLogs(newValue);
-        });
-        
-        // Log entries list
-        logEntries = FXCollections.observableArrayList(logService.getCurrentLog().getEntries());
-        filteredLogEntries = new FilteredList<>(logEntries);
-        logListView = new ListView<>(filteredLogEntries);
-        logListView.setCellFactory(lv -> new LogEntryCell());
-        logListView.getSelectionModel().selectedItemProperty().addListener(
-                (observable, oldValue, newValue) -> {
-                    if (newValue != null) {
-                        displaySelectedEntry(newValue);
-                    }
-                });
-        
-        VBox.setVgrow(logListView, Priority.ALWAYS);
-        
-        leftPanel.getChildren().addAll(new Label("Search:"), searchField, new Label("Log Entries:"), logListView);
-        return leftPanel;
-    }
-    
-    private VBox createRightPanel() {
-        VBox rightPanel = new VBox(10);
-        rightPanel.setPadding(new Insets(10));
-        
-        // Split pane for input/output and details
-        SplitPane rightSplitPane = new SplitPane();
-        rightSplitPane.setOrientation(javafx.geometry.Orientation.VERTICAL);
-        
-        // Input/Output areas
-        VBox inputOutputBox = new VBox(10);
-        inputOutputBox.setPadding(new Insets(5));
-        
-        Label inputLabel = new Label("Input:");
-        inputArea = new TextArea();
-        inputArea.setPromptText("Enter your message to ChatGPT here...");
-        inputArea.setPrefRowCount(5);
-        VBox.setVgrow(inputArea, Priority.ALWAYS);
-        
-        Label outputLabel = new Label("Output:");
-        outputArea = new TextArea();
-        outputArea.setPromptText("ChatGPT response will appear here...");
-        outputArea.setPrefRowCount(8);
-        outputArea.setEditable(false);
-        VBox.setVgrow(outputArea, Priority.ALWAYS);
-        
-        Button logButton = new Button("Log Interaction");
-        logButton.setOnAction(e -> logCurrentInteraction());
-        
-        inputOutputBox.getChildren().addAll(inputLabel, inputArea, outputLabel, outputArea, logButton);
-        
-        // Selected entry details
-        VBox detailsBox = new VBox(5);
-        detailsBox.setPadding(new Insets(5));
-        
-        Label detailsLabel = new Label("Selected Entry Details:");
-        selectedEntryDetailsArea = new TextArea();
-        selectedEntryDetailsArea.setEditable(false);
-        VBox.setVgrow(selectedEntryDetailsArea, Priority.ALWAYS);
-        
-        detailsBox.getChildren().addAll(detailsLabel, selectedEntryDetailsArea);
-        
-        rightSplitPane.getItems().addAll(inputOutputBox, detailsBox);
-        rightSplitPane.setDividerPositions(0.6);
-        
-        VBox.setVgrow(rightSplitPane, Priority.ALWAYS);
-        rightPanel.getChildren().add(rightSplitPane);
-        
-        return rightPanel;
-    }
-    
-    private HBox createBottomToolbar() {
-        HBox bottomBar = new HBox(10);
-        bottomBar.setPadding(new Insets(10, 10, 10, 10));
-        
-        Label statusLabel = new Label("Ready");
-        
-        Separator separator = new Separator();
-        HBox.setHgrow(separator, Priority.ALWAYS);
-        
-        Label entryCountLabel = new Label("Entries: " + logEntries.size());
-        
-        // Update entry count label when log entries change
-        logEntries.addListener((javafx.collections.ListChangeListener.Change<? extends ChatEntry> c) -> {
-            entryCountLabel.setText("Entries: " + logEntries.size());
-        });
-        
-        bottomBar.getChildren().addAll(statusLabel, separator, entryCountLabel);
-        return bottomBar;
-    }
-    
-    private void filterLogs(String searchText) {
-        if (searchText == null || searchText.isEmpty()) {
-            filteredLogEntries.setPredicate(entry -> true);
         } else {
-            String lowerCaseFilter = searchText.toLowerCase();
-            filteredLogEntries.setPredicate(entry -> 
-                    entry.getInput().toLowerCase().contains(lowerCaseFilter) ||
-                    entry.getOutput().toLowerCase().contains(lowerCaseFilter) ||
-                    entry.getTimestamp().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
-                            .contains(lowerCaseFilter)
-            );
+            JLabel noLogLabel = new JLabel("No log selected. Create one using 'New Log'.");
+            noLogLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+            logPanel.add(noLogLabel);
+        }
+        
+        logPanel.revalidate();
+        logPanel.repaint();
+    }
+    
+    /**
+     * Handles log selection from the dropdown.
+     */
+    private void handleLogSelection() {
+        ChatLog selected = (ChatLog) logSelector.getSelectedItem();
+        if (selected != null) {
+            logService.setActiveLog(selected.getId());
+            refreshLogDisplay();
+            updateStatus("Selected log: " + selected.getName());
         }
     }
     
-    private void logCurrentInteraction() {
-        String input = inputArea.getText().trim();
-        String output = outputArea.getText().trim();
+    /**
+     * Creates a new log after prompting for a name.
+     */
+    private void createNewLog() {
+        String name = JOptionPane.showInputDialog(this, "Enter a name for the new log:", "Create New Log", JOptionPane.QUESTION_MESSAGE);
+        if (name != null && !name.trim().isEmpty()) {
+            ChatLog newLog = logService.createLog(name);
+            refreshLogSelector();
+            logSelector.setSelectedItem(newLog);
+            refreshLogDisplay();
+            updateStatus("Created new log: " + newLog.getName());
+        }
+    }
+    
+    /**
+     * Deletes the current log after confirmation.
+     */
+    private void deleteCurrentLog() {
+        ChatLog current = (ChatLog) logSelector.getSelectedItem();
+        if (current != null) {
+            int confirm = JOptionPane.showConfirmDialog(this,
+                    "Are you sure you want to delete the log '" + current.getName() + "'?\nThis action cannot be undone.",
+                    "Confirm Deletion", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+            
+            if (confirm == JOptionPane.YES_OPTION) {
+                logService.deleteLog(current.getId());
+                refreshLogSelector();
+                refreshLogDisplay();
+                updateStatus("Deleted log: " + current.getName());
+            }
+        }
+    }
+    
+    /**
+     * Adds a new entry to the current log.
+     */
+    private void addNewEntry() {
+        String input = inputField.getText().trim();
+        String output = outputField.getText().trim();
         
-        if (input.isEmpty()) {
-            showAlert("Input Required", "Please enter input text before logging.");
+        if (input.isEmpty() || output.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Both input and output are required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         
-        if (output.isEmpty()) {
-            showAlert("Output Required", "Please enter output text before logging.");
+        try {
+            ChatEntry entry = new ChatEntry(input, output);
+            logService.addEntry(entry, null); // Use active log
+            
+            // Clear fields
+            inputField.setText("");
+            outputField.setText("");
+            
+            // Refresh display
+            refreshLogDisplay();
+            updateStatus("Added new entry");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error adding entry: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    /**
+     * Exports the current log to a file.
+     */
+    private void exportCurrentLog() {
+        ChatLog current = (ChatLog) logSelector.getSelectedItem();
+        if (current == null) {
+            JOptionPane.showMessageDialog(this, "No log selected to export.", "Export Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         
-        ChatEntry newEntry = new ChatEntry(input, output, LocalDateTime.now());
-        logService.addEntry(newEntry);
-        refreshLogList();
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setDialogTitle("Export Log");
+        fileChooser.setSelectedFile(new File(current.getName().replaceAll("[^a-zA-Z0-9.-]", "_") + ".log"));
+        fileChooser.setFileFilter(new FileNameExtensionFilter("Log Files (*.log)", "log"));
         
-        // Clear the input and output areas
-        inputArea.clear();
-        outputArea.clear();
-        
-        logger.info("New chat interaction logged");
-    }
-    
-    private void displaySelectedEntry(ChatEntry entry) {
-        if (entry == null) {
-            selectedEntryDetailsArea.clear();
-            return;
+        int result = fileChooser.showSaveDialog(this);
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            try {
+                logService.exportLog(current, selectedFile.getAbsolutePath());
+                updateStatus("Exported log to: " + selectedFile.getName());
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(this, "Error exporting log: " + e.getMessage(), "Export Error", JOptionPane.ERROR_MESSAGE);
+            }
         }
-        
-        StringBuilder detailsBuilder = new StringBuilder();
-        detailsBuilder.append("Timestamp: ")
-                .append(entry.getTimestamp().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
-                .append("\n\n");
-        
-        detailsBuilder.append("Input:\n")
-                .append(entry.getInput())
-                .append("\n\n");
-        
-        detailsBuilder.append("Output:\n")
-                .append(entry.getOutput());
-        
-        selectedEntryDetailsArea.setText(detailsBuilder.toString());
-        
-        // Also set the input and output text areas
-        inputArea.setText(entry.getInput());
-        outputArea.setText(entry.getOutput());
     }
     
-    private void refreshLogList() {
-        logEntries.setAll(logService.getCurrentLog().getEntries());
+    /**
+     * Imports a log from a file.
+     */
+    private void importLog() {
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setDialogTitle("Import Log");
+        fileChooser.setFileFilter(new FileNameExtensionFilter("Log Files (*.log)", "log"));
+        
+        int result = fileChooser.showOpenDialog(this);
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            try {
+                ChatLog imported = logService.importLog(selectedFile.getAbsolutePath());
+                refreshLogSelector();
+                logSelector.setSelectedItem(imported);
+                refreshLogDisplay();
+                updateStatus("Imported log: " + imported.getName());
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(this, "Error importing log: " + e.getMessage(), "Import Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
     
-    private void showAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.WARNING);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+    /**
+     * Updates the status label with a message.
+     * 
+     * @param message The status message
+     */
+    private void updateStatus(String message) {
+        statusLabel.setText(message);
+    }
+    
+    /**
+     * Custom renderer for the log selector.
+     */
+    private static class LogCellRenderer extends DefaultListCellRenderer {
+        @Override
+        public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+            super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+            
+            if (value instanceof ChatLog) {
+                ChatLog log = (ChatLog) value;
+                setText(log.getName() + " (" + log.getEntryCount() + " entries)");
+            }
+            
+            return this;
+        }
     }
 }
