@@ -1,128 +1,99 @@
 # ChatGPT Logger
 
-Eine Open-Source-Anwendung zum Protokollieren und Archivieren von ChatGPT-Interaktionen.
+Eine professionelle Java-Anwendung zum Protokollieren und Verwalten von ChatGPT-Interaktionen.
 
-[![License: Lopez.codes](https://img.shields.io/badge/License-Lopez.codes-blue.svg)](LICENSE)
+![ChatGPT Logger](docs/images/logo.png)
 
-## Funktionen
+## Übersicht
 
-- Web-basierte Benutzeroberfläche für die Verwaltung von Chat-Protokollen
-- Persistente Datenspeicherung in einer H2-Datenbank
-- REST API für programmatischen Zugriff
-- Erstellung, Bearbeitung und Löschung von Chat-Protokollen
-- Anzeige aller Interaktionen in einem übersichtlichen Format
-- Deployment-fähig auf Red Hat OpenShift
+Der ChatGPT Logger ist eine umfassende Lösung zur Protokollierung, Archivierung und Analyse von ChatGPT-Kommunikation. Die Anwendung ermöglicht es Benutzern, sämtliche Eingaben und Ausgaben zu speichern, zu durchsuchen und zu exportieren.
 
-## Technologien
+Entwickelt als Spring Boot-Webanwendung, bietet der Logger eine benutzerfreundliche Oberfläche sowie eine umfangreiche REST-API für die Integration in bestehende Systeme.
 
-- Java 17+
-- Spring Boot 2.7.x
-- Spring Data JPA für Datenbankzugriff
-- H2 Datenbank für Datenspeicherung
-- Thymeleaf für Server-seitige HTML-Templates
-- Bootstrap 5 für das Frontend-Design
-- Maven für Build-Management
+## Hauptfunktionen
 
-## Lokales Starten
+- **Chat-Protokollierung**: Speichern Sie sämtliche Eingaben und Antworten von ChatGPT
+- **Protokollverwaltung**: Erstellen, bearbeiten und organisieren Sie verschiedene Protokolle
+- **Volltextsuche**: Durchsuchen Sie alle gespeicherten Interaktionen nach Schlüsselwörtern
+- **Exportfunktionen**: Exportieren Sie Protokolle in verschiedenen Formaten (JSON, XML, CSV, PDF)
+- **REST-API**: Programmgesteuerte Integration mit anderen Anwendungen
+- **Web-Interface**: Benutzerfreundliche Weboberfläche für einfachen Zugriff
+- **Berechtigungssystem**: Differenzierte Zugriffskontrolle für Teams
+
+## Screenshot
+
+![Screenshot](docs/images/screenshot.png)
+
+## Installation
+
+Detaillierte Installationsanweisungen finden Sie in der [Installationsanleitung](docs/pdf/installation_guide.md).
+
+### Schnellstart
+
+```bash
+# JAR-Datei herunterladen
+wget https://github.com/yourusername/chatgpt-logger/releases/download/v1.0.0/logger-1.0.0.jar
+
+# Anwendung starten
+java -jar logger-1.0.0.jar
+```
+
+Öffnen Sie Ihren Browser und navigieren Sie zu [http://localhost:5000](http://localhost:5000)
+
+## Dokumentation
+
+Die vollständige Dokumentation finden Sie im [docs](docs) Verzeichnis:
+
+- [Benutzerhandbuch](docs/pdf/user_guide.md)
+- [API-Dokumentation](docs/pdf/api_documentation.md)
+- [Entwickleranleitung](docs/pdf/development_guide.md)
+- [Deployment-Anleitung](docs/pdf/deployment_guide.md)
+
+## Entwicklung
 
 ### Voraussetzungen
 
-- Java 17 JDK oder höher
+- Java Development Kit (JDK) 17 oder höher
 - Maven 3.6 oder höher
+- Git
 
-### Schritte zum Ausführen
-
-1. Clone das Repository
-2. Navigiere zum Projektverzeichnis
-3. Führe folgenden Befehl aus:
+### Einrichtung der Entwicklungsumgebung
 
 ```bash
-mvn clean package
-java -jar target/logger-1.0-SNAPSHOT.jar
+# Repository klonen
+git clone https://github.com/yourusername/chatgpt-logger.git
+cd chatgpt-logger
+
+# Abhängigkeiten installieren
+mvn clean install -DskipTests
+
+# Anwendung starten
+mvn spring-boot:run
 ```
 
-Alternativ mit dem bereitgestellten Skript:
+Weitere Informationen finden Sie in der [Entwickleranleitung](docs/pdf/development_guide.md).
 
-```bash
-./run.sh
-```
+## Beitragen
 
-Die Anwendung ist dann unter [http://localhost:5000](http://localhost:5000) verfügbar.
+Wir freuen uns über Beiträge! Bitte lesen Sie [CONTRIBUTING.md](CONTRIBUTING.md) für Details zum Einreichen von Pull Requests.
 
-## Zugriff auf die Datenbank
+## Deployment
 
-Die H2 Datenbank-Konsole ist unter [http://localhost:5000/h2-console](http://localhost:5000/h2-console) verfügbar.
+Der ChatGPT Logger unterstützt verschiedene Deployment-Szenarien:
 
-Verbindungsinformationen:
-- JDBC URL: `jdbc:h2:file:./data/chatgpt-logger-db`
-- Benutzername: `sa`
-- Passwort: `password`
+- Eigenständige JAR-Anwendung
+- Docker-Container
+- OpenShift/Kubernetes
+- Tomcat-Server
 
-## Deployment auf OpenShift
-
-Die Anwendung kann einfach auf einem Red Hat OpenShift-Cluster bereitgestellt werden. Folgen Sie diesen Schritten:
-
-1. Melden Sie sich bei Ihrem OpenShift-Cluster an:
-   ```bash
-   oc login <cluster-url> --token=<token>
-   ```
-
-2. Führen Sie das Deployment-Skript aus:
-   ```bash
-   ./openshift/deploy.sh
-   ```
-
-3. Prüfen Sie den Status des Deployments:
-   ```bash
-   oc get pods -l app=chatgpt-logger -w
-   ```
-
-4. Rufen Sie die URL für den Zugriff auf die Anwendung ab:
-   ```bash
-   oc get route chatgpt-logger -o jsonpath='{.spec.host}'
-   ```
-
-Detaillierte Anweisungen finden Sie in der [OpenShift Deployment-Dokumentation](openshift/README.md).
-
-## Migration auf einen anderen Server
-
-Wenn Sie die Anwendung auf einen anderen Server migrieren möchten, folgen Sie unserer detaillierten [Migrationsanleitung](MIGRATION.md).
-
-## Beitragen zum Projekt
-
-Wir freuen uns über Beiträge zum Projekt! Bitte lesen Sie unsere [Beitragsrichtlinien](CONTRIBUTING.md) für weitere Informationen.
+Details finden Sie in der [Deployment-Anleitung](docs/pdf/deployment_guide.md).
 
 ## Lizenz
 
-Dieses Projekt steht unter der [Lopez.codes Lizenz](LICENSE). Diese Lizenz erfordert die Namensnennung von Lopez.codes bei Verwendung, Modifikation oder Deployment der Software.
+Dieses Projekt ist unter der Lopez.codes License (LoCoL) lizenziert - siehe [LICENSE](LICENSE) für Details. Die Lizenz ermöglicht die kostenlose Nutzung für private und nicht-kommerzielle Zwecke. Für die kommerzielle Nutzung in Organisationen mit mehr als 5 Mitarbeitern ist eine Lizenz erforderlich.
 
-## Projektstruktur
+## Kontakt
 
-```
-.
-├── data/                  # Datenbank-Dateien
-├── logs/                  # Legacy-Logdateien (JSON)
-├── openshift/             # OpenShift Deployment-Konfigurationen
-├── src/
-│   └── main/
-│       ├── java/com/chatgpt/logger/
-│       │   ├── web/                       # Web-Anwendung
-│       │   │   ├── WebApplication.java    # Hauptklasse
-│       │   │   ├── config/                # Konfigurationen
-│       │   │   ├── controller/            # Controller für Web und REST
-│       │   │   ├── entity/                # JPA-Entitäten
-│       │   │   ├── model/                 # Datenmodelle
-│       │   │   ├── repository/            # JPA-Repositories
-│       │   │   └── service/               # Geschäftslogik
-│       │   └── ...                        # Standalone-Anwendung (legacy)
-│       └── resources/
-│           ├── application.properties     # Anwendungskonfiguration
-│           ├── static/                    # Statische Ressourcen (CSS, JS)
-│           └── templates/                 # Thymeleaf-Templates
-├── Dockerfile             # Container-Konfiguration
-├── LICENSE                # Lopez.codes Lizenz
-├── CONTRIBUTING.md        # Richtlinien für Beiträge
-├── MIGRATION.md           # Anleitung zur Migration
-├── pom.xml                # Maven-Projektkonfiguration
-└── run.sh                 # Ausführungsskript
-```
+- **Website**: [lopez.codes](https://lopez.codes)
+- **Forum**: [forum.lopez.codes](https://forum.lopez.codes)
+- **E-Mail**: support@lopez.codes (nur bei kommerzieller Nutzung)

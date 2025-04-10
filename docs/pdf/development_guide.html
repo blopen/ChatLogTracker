@@ -1,0 +1,351 @@
+<h1 id="chatgpt-logger---entwicklungsanleitung">ChatGPT Logger -
+Entwicklungsanleitung</h1>
+<h2 id="einführung">Einführung</h2>
+<p>Diese Anleitung richtet sich an Entwickler, die den ChatGPT Logger
+erweitern oder anpassen möchten. Sie erhalten einen Überblick über die
+Architektur der Anwendung und Anleitungen zur Implementierung neuer
+Funktionen.</p>
+<h2 id="inhaltsverzeichnis">Inhaltsverzeichnis</h2>
+<ol type="1">
+<li><a href="#projektstruktur">Projektstruktur</a></li>
+<li><a href="#entwicklungsumgebung-einrichten">Entwicklungsumgebung
+einrichten</a></li>
+<li><a href="#architekturübersicht">Architekturübersicht</a></li>
+<li><a href="#kernkomponenten">Kernkomponenten</a></li>
+<li><a href="#datenmodell-erweitern">Datenmodell erweitern</a></li>
+<li><a href="#controller-und-api-endpunkte-hinzufügen">Controller und
+API-Endpunkte hinzufügen</a></li>
+<li><a href="#frontend-anpassen">Frontend anpassen</a></li>
+<li><a href="#tests-schreiben">Tests schreiben</a></li>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#pull-requests-einreichen">Pull Requests
+einreichen</a></li>
+</ol>
+<h2 id="projektstruktur">Projektstruktur</h2>
+<p>Der ChatGPT Logger folgt einer
+Standard-Spring-Boot-Projektstruktur:</p>
+<pre><code>.
+├── src/
+│   ├── main/
+│   │   ├── java/com/chatgpt/logger/
+│   │   │   ├── web/                       # Web-Anwendung (Spring Boot)
+│   │   │   │   ├── WebApplication.java    # Hauptklasse
+│   │   │   │   ├── config/                # Konfigurationen
+│   │   │   │   ├── controller/            # Controller (MVC &amp; REST)
+│   │   │   │   ├── entity/                # JPA-Entitäten
+│   │   │   │   ├── model/                 # Datenmodelle
+│   │   │   │   ├── repository/            # JPA-Repositories
+│   │   │   │   └── service/               # Geschäftslogik
+│   │   │   └── ...                        # Legacy-Code (Standalone)
+│   │   └── resources/
+│   │       ├── application.properties     # Spring-Konfiguration
+│   │       ├── static/                    # Statische Ressourcen
+│   │       └── templates/                 # Thymeleaf-Templates
+│   └── test/                              # Testklassen
+├── openshift/                             # OpenShift-Deployment-Dateien
+├── pom.xml                                # Maven-Konfiguration
+└── Dockerfile                             # Docker-Build-Konfiguration</code></pre>
+<h2 id="entwicklungsumgebung-einrichten">Entwicklungsumgebung
+einrichten</h2>
+<h3 id="voraussetzungen">Voraussetzungen</h3>
+<ul>
+<li>Java JDK 17 oder höher</li>
+<li>Git</li>
+<li>Maven 3.6.0 oder höher</li>
+<li>Ihre bevorzugte IDE (IntelliJ IDEA, Eclipse, VS Code)</li>
+</ul>
+<h3 id="schritt-1-repository-klonen">Schritt 1: Repository klonen</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/yourusername/chatgpt-logger.git</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> chatgpt-logger</span></code></pre></div>
+<h3 id="schritt-2-projekt-importieren">Schritt 2: Projekt
+importieren</h3>
+<h4 id="in-intellij-idea">In IntelliJ IDEA:</h4>
+<ol type="1">
+<li>Wählen Sie “File” &gt; “Open”</li>
+<li>Navigieren Sie zum Projektverzeichnis</li>
+<li>Wählen Sie “Open as Project”</li>
+</ol>
+<h4 id="in-eclipse">In Eclipse:</h4>
+<ol type="1">
+<li>Wählen Sie “File” &gt; “Import”</li>
+<li>Wählen Sie “Maven” &gt; “Existing Maven Projects”</li>
+<li>Navigieren Sie zum Root-Verzeichnis des Projekts</li>
+</ol>
+<h4 id="in-vs-code">In VS Code:</h4>
+<ol type="1">
+<li>Öffnen Sie VS Code</li>
+<li>Wählen Sie “File” &gt; “Open Folder”</li>
+<li>Navigieren Sie zum Projektverzeichnis</li>
+</ol>
+<h3 id="schritt-3-abhängigkeiten-installieren">Schritt 3: Abhängigkeiten
+installieren</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> clean install</span></code></pre></div>
+<h3 id="schritt-4-anwendung-starten">Schritt 4: Anwendung starten</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> spring-boot:run</span></code></pre></div>
+<p>Die Anwendung ist nun unter <a
+href="http://localhost:5000">http://localhost:5000</a> verfügbar.</p>
+<h2 id="architekturübersicht">Architekturübersicht</h2>
+<p>Der ChatGPT Logger basiert auf einer mehrschichtigen Architektur:</p>
+<ol type="1">
+<li><strong>Präsentationsschicht</strong>: Thymeleaf-Templates und
+Controller</li>
+<li><strong>Geschäftslogikschicht</strong>: Service-Klassen</li>
+<li><strong>Datenzugriffsschicht</strong>: Repositories und
+Entitäten</li>
+<li><strong>Datenspeicherung</strong>: H2-Datenbank</li>
+</ol>
+<p>Die Anwendung verwendet das Spring-Framework mit folgenden
+Komponenten:</p>
+<ul>
+<li><strong>Spring Boot</strong>: Vereinfacht die Konfiguration und den
+Start</li>
+<li><strong>Spring MVC</strong>: Web-Framework für die
+Benutzeroberfläche</li>
+<li><strong>Spring Data JPA</strong>: ORM-Framework für
+Datenbankzugriff</li>
+<li><strong>Thymeleaf</strong>: Template-Engine für die
+Web-Oberfläche</li>
+<li><strong>Spring REST</strong>: RESTful API-Endpunkte</li>
+</ul>
+<h2 id="kernkomponenten">Kernkomponenten</h2>
+<h3 id="entitäten">Entitäten</h3>
+<p>Die wichtigsten Entitäten im Datenmodell:</p>
+<ul>
+<li><code>ChatLogEntity</code>: Repräsentiert ein Chat-Protokoll</li>
+<li><code>ChatEntryEntity</code>: Repräsentiert einen einzelnen Eintrag
+in einem Chat-Protokoll</li>
+</ul>
+<p>Diese Entitäten werden über JPA in der Datenbank gespeichert.</p>
+<h3 id="repositories">Repositories</h3>
+<p>Die Repositories bieten den Datenbankzugriff:</p>
+<ul>
+<li><code>ChatLogRepository</code>: Verwaltung von Chat-Protokollen</li>
+<li><code>ChatEntryRepository</code>: Verwaltung von Chat-Einträgen</li>
+</ul>
+<h3 id="services">Services</h3>
+<p>Die Services enthalten die Geschäftslogik:</p>
+<ul>
+<li><code>WebLogService</code>: Hauptservice für die
+Protokollverwaltung</li>
+<li><code>FileExportService</code>: Export von Protokollen in
+verschiedene Formate</li>
+</ul>
+<h3 id="controller">Controller</h3>
+<p>Die Controller behandeln Anfragen:</p>
+<ul>
+<li><code>LogController</code>: Behandelt Web-UI-Anfragen</li>
+<li><code>ApiController</code>: Stellt REST-Endpunkte bereit</li>
+</ul>
+<h2 id="datenmodell-erweitern">Datenmodell erweitern</h2>
+<p>Um das Datenmodell zu erweitern, erstellen Sie neue Entity-Klassen
+oder erweitern Sie bestehende.</p>
+<h3 id="beispiel-hinzufügen-eines-tags-zu-chatlogentity">Beispiel:
+Hinzufügen eines Tags zu ChatLogEntity</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Entity</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Table</span><span class="op">(</span>name <span class="op">=</span> <span class="st">&quot;chat_log_tags&quot;</span><span class="op">)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> ChatLogTagEntity <span class="op">{</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Id</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@GeneratedValue</span><span class="op">(</span>strategy <span class="op">=</span> GenerationType<span class="op">.</span><span class="fu">IDENTITY</span><span class="op">)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">Long</span> id<span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">String</span> name<span class="op">;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">@ManyToMany</span><span class="op">(</span>mappedBy <span class="op">=</span> <span class="st">&quot;tags&quot;</span><span class="op">)</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">Set</span><span class="op">&lt;</span>ChatLogEntity<span class="op">&gt;</span> chatLogs <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashSet</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Getter und Setter</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Dann aktualisieren Sie die <code>ChatLogEntity</code>:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Entity</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Table</span><span class="op">(</span>name <span class="op">=</span> <span class="st">&quot;chat_logs&quot;</span><span class="op">)</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> ChatLogEntity <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Bestehende Felder...</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">@ManyToMany</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">@JoinTable</span><span class="op">(</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        name <span class="op">=</span> <span class="st">&quot;chat_log_tag_mapping&quot;</span><span class="op">,</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        joinColumns <span class="op">=</span> <span class="at">@JoinColumn</span><span class="op">(</span>name <span class="op">=</span> <span class="st">&quot;chat_log_id&quot;</span><span class="op">),</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        inverseJoinColumns <span class="op">=</span> <span class="at">@JoinColumn</span><span class="op">(</span>name <span class="op">=</span> <span class="st">&quot;tag_id&quot;</span><span class="op">)</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">)</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">Set</span><span class="op">&lt;</span>ChatLogTagEntity<span class="op">&gt;</span> tags <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashSet</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Getter und Setter für das neue Feld</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Erstellen Sie auch ein Repository für die neue Entität:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> ChatLogTagRepository <span class="kw">extends</span> JpaRepository<span class="op">&lt;</span>ChatLogTagEntity<span class="op">,</span> <span class="bu">Long</span><span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>ChatLogTagEntity<span class="op">&gt;</span> <span class="fu">findByNameContainingIgnoreCase</span><span class="op">(</span><span class="bu">String</span> name<span class="op">);</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h2 id="controller-und-api-endpunkte-hinzufügen">Controller und
+API-Endpunkte hinzufügen</h2>
+<p>Neue Funktionen können über zusätzliche Controller hinzugefügt
+werden.</p>
+<h3 id="beispiel-tag-api-hinzufügen">Beispiel: Tag-API hinzufügen</h3>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="at">@RestController</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">@RequestMapping</span><span class="op">(</span><span class="st">&quot;/api/tags&quot;</span><span class="op">)</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> TagApiController <span class="op">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Autowired</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> ChatLogTagRepository tagRepository<span class="op">;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">@GetMapping</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> ResponseEntity<span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span>ChatLogTagEntity<span class="op">&gt;&gt;</span> <span class="fu">getAllTags</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ResponseEntity<span class="op">.</span><span class="fu">ok</span><span class="op">(</span>tagRepository<span class="op">.</span><span class="fu">findAll</span><span class="op">());</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PostMapping</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> ResponseEntity<span class="op">&lt;</span>ChatLogTagEntity<span class="op">&gt;</span> <span class="fu">createTag</span><span class="op">(</span><span class="at">@RequestBody</span> <span class="bu">String</span> tagName<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>        ChatLogTagEntity tag <span class="op">=</span> <span class="kw">new</span> <span class="fu">ChatLogTagEntity</span><span class="op">();</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>        tag<span class="op">.</span><span class="fu">setName</span><span class="op">(</span>tagName<span class="op">);</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ResponseEntity<span class="op">.</span><span class="fu">ok</span><span class="op">(</span>tagRepository<span class="op">.</span><span class="fu">save</span><span class="op">(</span>tag<span class="op">));</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">@DeleteMapping</span><span class="op">(</span><span class="st">&quot;/{id}&quot;</span><span class="op">)</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> ResponseEntity<span class="op">&lt;</span><span class="bu">Void</span><span class="op">&gt;</span> <span class="fu">deleteTag</span><span class="op">(</span><span class="at">@PathVariable</span> <span class="bu">Long</span> id<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>        tagRepository<span class="op">.</span><span class="fu">deleteById</span><span class="op">(</span>id<span class="op">);</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ResponseEntity<span class="op">.</span><span class="fu">noContent</span><span class="op">().</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h2 id="frontend-anpassen">Frontend anpassen</h2>
+<p>Die Frontend-Ansichten basieren auf Thymeleaf-Templates im
+Verzeichnis <code>src/main/resources/templates</code>.</p>
+<h3 id="beispiel-tag-anzeige-hinzufügen">Beispiel: Tag-Anzeige
+hinzufügen</h3>
+<p>Erstellen Sie ein neues Template <code>tags.html</code>:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!DOCTYPE</span> html<span class="dt">&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">html</span><span class="ot"> xmlns:th</span><span class="op">=</span><span class="st">&quot;http://www.thymeleaf.org&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> charset</span><span class="op">=</span><span class="st">&quot;UTF-8&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>Tags<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> th:href</span><span class="op">=</span><span class="st">&quot;@{/css/bootstrap.min.css}&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> th:href</span><span class="op">=</span><span class="st">&quot;@{/css/styles.css}&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;container&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">h1</span><span class="dt">&gt;</span>Tag-Verwaltung<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;row&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;col-md-6&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>                <span class="dt">&lt;</span><span class="kw">h2</span><span class="dt">&gt;</span>Verfügbare Tags<span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>                <span class="dt">&lt;</span><span class="kw">ul</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;list-group&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>                    <span class="dt">&lt;</span><span class="kw">li</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;list-group-item&quot;</span><span class="ot"> th:each</span><span class="op">=</span><span class="st">&quot;tag : ${tags}&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>                        <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> th:text</span><span class="op">=</span><span class="st">&quot;${tag.name}&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>                        <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;btn btn-sm btn-danger float-end&quot;</span><span class="ot"> </span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="ot">                                th:onclick</span><span class="op">=</span><span class="st">&quot;&#39;deleteTag(&#39; + ${tag.id} + &#39;)&#39;&quot;</span><span class="dt">&gt;</span>Löschen<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>                    <span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>                <span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;col-md-6&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>                <span class="dt">&lt;</span><span class="kw">h2</span><span class="dt">&gt;</span>Neuen Tag erstellen<span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>                <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;input-group mb-3&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>                    <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">&quot;text&quot;</span><span class="ot"> id</span><span class="op">=</span><span class="st">&quot;newTagName&quot;</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;form-control&quot;</span><span class="ot"> placeholder</span><span class="op">=</span><span class="st">&quot;Tag-Name&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>                    <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;btn btn-primary&quot;</span><span class="ot"> onclick</span><span class="op">=</span><span class="st">&quot;createTag()&quot;</span><span class="dt">&gt;</span>Erstellen<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>                <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> th:src</span><span class="op">=</span><span class="st">&quot;@{/js/jquery.min.js}&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> th:src</span><span class="op">=</span><span class="st">&quot;@{/js/bootstrap.bundle.min.js}&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>        <span class="kw">function</span> <span class="fu">createTag</span>() {</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>            <span class="kw">const</span> tagName <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">getElementById</span>(<span class="st">&#39;newTagName&#39;</span>)<span class="op">.</span><span class="at">value</span><span class="op">;</span></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>            <span class="fu">fetch</span>(<span class="st">&#39;/api/tags&#39;</span><span class="op">,</span> {</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>                <span class="dt">method</span><span class="op">:</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span></span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>                <span class="dt">body</span><span class="op">:</span> tagName</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>            })<span class="op">.</span><span class="fu">then</span>(() <span class="kw">=&gt;</span> location<span class="op">.</span><span class="fu">reload</span>())<span class="op">;</span></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>        <span class="kw">function</span> <span class="fu">deleteTag</span>(id) {</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>            <span class="fu">fetch</span>(<span class="st">&#39;/api/tags/&#39;</span> <span class="op">+</span> id<span class="op">,</span> {</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>                <span class="dt">method</span><span class="op">:</span> <span class="st">&#39;DELETE&#39;</span></span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>            })<span class="op">.</span><span class="fu">then</span>(() <span class="kw">=&gt;</span> location<span class="op">.</span><span class="fu">reload</span>())<span class="op">;</span></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div>
+<h2 id="tests-schreiben">Tests schreiben</h2>
+<p>Tests sollten für alle neuen Funktionen geschrieben werden. Verwenden
+Sie JUnit 5 und Mockito.</p>
+<h3 id="beispiel-test-für-den-tag-controller">Beispiel: Test für den
+Tag-Controller</h3>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="at">@WebMvcTest</span><span class="op">(</span>TagApiController<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> TagApiControllerTest <span class="op">{</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Autowired</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> MockMvc mockMvc<span class="op">;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">@MockBean</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> ChatLogTagRepository tagRepository<span class="op">;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Test</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">testGetAllTags</span><span class="op">()</span> <span class="kw">throws</span> <span class="bu">Exception</span> <span class="op">{</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">List</span><span class="op">&lt;</span>ChatLogTagEntity<span class="op">&gt;</span> tags <span class="op">=</span> <span class="bu">Arrays</span><span class="op">.</span><span class="fu">asList</span><span class="op">(</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>            <span class="fu">createTag</span><span class="op">(</span><span class="dv">1L</span><span class="op">,</span> <span class="st">&quot;Important&quot;</span><span class="op">),</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>            <span class="fu">createTag</span><span class="op">(</span><span class="dv">2L</span><span class="op">,</span> <span class="st">&quot;Work&quot;</span><span class="op">)</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        <span class="op">);</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>        <span class="fu">when</span><span class="op">(</span>tagRepository<span class="op">.</span><span class="fu">findAll</span><span class="op">()).</span><span class="fu">thenReturn</span><span class="op">(</span>tags<span class="op">);</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>        mockMvc<span class="op">.</span><span class="fu">perform</span><span class="op">(</span><span class="fu">get</span><span class="op">(</span><span class="st">&quot;/api/tags&quot;</span><span class="op">))</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">andExpect</span><span class="op">(</span><span class="fu">status</span><span class="op">().</span><span class="fu">isOk</span><span class="op">())</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">andExpect</span><span class="op">(</span><span class="fu">jsonPath</span><span class="op">(</span><span class="st">&quot;$&quot;</span><span class="op">,</span> <span class="fu">hasSize</span><span class="op">(</span><span class="dv">2</span><span class="op">)))</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">andExpect</span><span class="op">(</span><span class="fu">jsonPath</span><span class="op">(</span><span class="st">&quot;$[0].name&quot;</span><span class="op">,</span> <span class="fu">is</span><span class="op">(</span><span class="st">&quot;Important&quot;</span><span class="op">)))</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">andExpect</span><span class="op">(</span><span class="fu">jsonPath</span><span class="op">(</span><span class="st">&quot;$[1].name&quot;</span><span class="op">,</span> <span class="fu">is</span><span class="op">(</span><span class="st">&quot;Work&quot;</span><span class="op">)));</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> ChatLogTagEntity <span class="fu">createTag</span><span class="op">(</span><span class="bu">Long</span> id<span class="op">,</span> <span class="bu">String</span> name<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>        ChatLogTagEntity tag <span class="op">=</span> <span class="kw">new</span> <span class="fu">ChatLogTagEntity</span><span class="op">();</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>        tag<span class="op">.</span><span class="fu">setId</span><span class="op">(</span>id<span class="op">);</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>        tag<span class="op">.</span><span class="fu">setName</span><span class="op">(</span>name<span class="op">);</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> tag<span class="op">;</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="code-stil">Code-Stil</h3>
+<ul>
+<li>Folgen Sie dem <a
+href="https://google.github.io/styleguide/javaguide.html">Google Java
+Style Guide</a></li>
+<li>Verwenden Sie aussagekräftige Variablen- und Methodennamen</li>
+<li>Schreiben Sie Javadoc-Kommentare für öffentliche Methoden</li>
+</ul>
+<h3 id="architektur">Architektur</h3>
+<ul>
+<li>Halten Sie die Schichten (Controller, Service, Repository)
+getrennt</li>
+<li>Vermeiden Sie Business-Logik in Controllern</li>
+<li>Verwenden Sie Dependency Injection statt direkter
+Objektinstanziierung</li>
+<li>Kapseln Sie die Datenbankzugriffe in Repositories</li>
+</ul>
+<h3 id="sicherheit">Sicherheit</h3>
+<ul>
+<li>Validieren Sie immer Benutzereingaben</li>
+<li>Verwenden Sie Parameterbindung für SQL-Abfragen</li>
+<li>Schützen Sie sensible Endpunkte mit entsprechenden
+Berechtigungen</li>
+</ul>
+<h2 id="pull-requests-einreichen">Pull Requests einreichen</h2>
+<ol type="1">
+<li>Forken Sie das Repository</li>
+<li>Erstellen Sie einen Feature-Branch
+(<code>git checkout -b feature/meine-funktion</code>)</li>
+<li>Committen Sie Ihre Änderungen
+(<code>git commit -m 'Füge neue Funktion hinzu'</code>)</li>
+<li>Pushen Sie in Ihren Branch
+(<code>git push origin feature/meine-funktion</code>)</li>
+<li>Erstellen Sie einen Pull Request</li>
+</ol>
+<p>Ihr Pull Request sollte folgendes enthalten: - Eine Beschreibung der
+implementierten Funktion - Testfälle, die die Funktionalität abdecken -
+Dokumentation der neuen Funktionen - Einhaltung der Lopez.codes
+Lizenz-Anforderungen</p>

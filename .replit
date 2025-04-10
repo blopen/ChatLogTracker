@@ -1,4 +1,4 @@
-modules = ["java", "java-17", "openjdk-17"]
+modules = ["java", "java-17", "openjdk-17", "python-3.11"]
 
 [nix]
 channel = "stable-24_05"
@@ -110,3 +110,7 @@ run = ["sh", "-c", "cd src && javac -d ../out com/chatgpt/logger/Main.java com/c
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[[ports]]
+localPort = 5001
+externalPort = 3000

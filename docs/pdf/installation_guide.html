@@ -1,0 +1,243 @@
+<h1 id="chatgpt-logger---installationsanleitung">ChatGPT Logger -
+Installationsanleitung</h1>
+<h2 id="einführung">Einführung</h2>
+<p>Diese Anleitung beschreibt die Installation des ChatGPT Loggers auf
+verschiedenen Plattformen. Der ChatGPT Logger ist eine Java-basierte
+Anwendung, die zum Protokollieren und Verwalten von
+ChatGPT-Interaktionen dient.</p>
+<h2 id="inhaltsverzeichnis">Inhaltsverzeichnis</h2>
+<ol type="1">
+<li><a href="#systemanforderungen">Systemanforderungen</a></li>
+<li><a href="#installation-auf-windows">Installation auf
+Windows</a></li>
+<li><a href="#installation-auf-linux">Installation auf Linux</a></li>
+<li><a href="#installation-auf-macos">Installation auf macOS</a></li>
+<li><a href="#installation-mit-docker">Installation mit Docker</a></li>
+<li><a href="#überprüfung-der-installation">Überprüfung der
+Installation</a></li>
+<li><a href="#fehlerbehebung">Fehlerbehebung</a></li>
+</ol>
+<h2 id="systemanforderungen">Systemanforderungen</h2>
+<p>Bevor Sie mit der Installation beginnen, stellen Sie sicher, dass Ihr
+System die folgenden Mindestanforderungen erfüllt:</p>
+<ul>
+<li><strong>Betriebssystem</strong>: Windows 10/11, Linux (Ubuntu
+20.04+, CentOS 7+, Debian 10+), macOS 11+</li>
+<li><strong>Java</strong>: JDK 17 oder höher</li>
+<li><strong>RAM</strong>: Mindestens 512 MB (empfohlen: 1 GB)</li>
+<li><strong>Festplattenspeicher</strong>: Mindestens 1 GB freier
+Speicherplatz</li>
+<li><strong>Netzwerk</strong>: Internetzugang für die
+Maven-Abhängigkeiten (nur bei der Installation)</li>
+<li><strong>Optional</strong>: Maven 3.6.0 oder höher (falls nicht im
+Paket enthalten)</li>
+</ul>
+<h2 id="installation-auf-windows">Installation auf Windows</h2>
+<h3 id="schritt-1-java-jdk-installieren">Schritt 1: Java JDK
+installieren</h3>
+<ol type="1">
+<li><p>Laden Sie das Java JDK 17 (oder höher) von der <a
+href="https://www.oracle.com/java/technologies/downloads/">Oracle-Website</a>
+oder <a href="https://adoptopenjdk.net/">AdoptOpenJDK</a>
+herunter.</p></li>
+<li><p>Führen Sie den Installer aus und folgen Sie den
+Anweisungen.</p></li>
+<li><p>Überprüfen Sie die Installation mit dem folgenden Befehl in der
+Eingabeaufforderung:</p>
+<pre><code>java -version</code></pre></li>
+</ol>
+<h3 id="schritt-2-chatgpt-logger-herunterladen">Schritt 2: ChatGPT
+Logger herunterladen</h3>
+<ol type="1">
+<li>Laden Sie das neueste Release des ChatGPT Loggers von der <a
+href="https://github.com/yourusername/chatgpt-logger/releases">Releases-Seite</a>
+herunter.</li>
+<li>Entpacken Sie die ZIP-Datei in ein Verzeichnis Ihrer Wahl (z.B.
+<code>C:\Programme\ChatGPTLogger</code>).</li>
+</ol>
+<h3 id="schritt-3-anwendung-starten">Schritt 3: Anwendung starten</h3>
+<ol type="1">
+<li><p>Öffnen Sie die Eingabeaufforderung und navigieren Sie zum
+Installationsverzeichnis:</p>
+<pre><code>cd C:\Programme\ChatGPTLogger</code></pre></li>
+<li><p>Führen Sie den folgenden Befehl aus, um die Anwendung zu
+starten:</p>
+<pre><code>java -jar logger-1.0-SNAPSHOT.jar</code></pre>
+<p>oder verwenden Sie das mitgelieferte Batch-Skript:</p>
+<pre><code>run.bat</code></pre></li>
+</ol>
+<h3 id="schritt-4-auf-die-anwendung-zugreifen">Schritt 4: Auf die
+Anwendung zugreifen</h3>
+<ol type="1">
+<li><p>Öffnen Sie einen Webbrowser und navigieren Sie zu:</p>
+<pre><code>http://localhost:5000</code></pre></li>
+<li><p>Sie sollten nun die Benutzeroberfläche des ChatGPT Loggers
+sehen.</p></li>
+</ol>
+<h2 id="installation-auf-linux">Installation auf Linux</h2>
+<h3 id="schritt-1-java-jdk-installieren-1">Schritt 1: Java JDK
+installieren</h3>
+<h4 id="für-ubuntudebian">Für Ubuntu/Debian:</h4>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install openjdk-17-jdk</span></code></pre></div>
+<h4 id="für-centosrhel">Für CentOS/RHEL:</h4>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> yum install java-17-openjdk-devel</span></code></pre></div>
+<h4 id="für-fedora">Für Fedora:</h4>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dnf install java-17-openjdk-devel</span></code></pre></div>
+<h3 id="schritt-2-chatgpt-logger-herunterladen-1">Schritt 2: ChatGPT
+Logger herunterladen</h3>
+<ol type="1">
+<li><p>Laden Sie das neueste Release herunter:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://github.com/yourusername/chatgpt-logger/releases/download/v1.0/chatgpt-logger-1.0.tar.gz</span></code></pre></div></li>
+<li><p>Entpacken Sie das Archiv:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzvf</span> chatgpt-logger-1.0.tar.gz</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> chatgpt-logger</span></code></pre></div></li>
+</ol>
+<h3 id="schritt-3-anwendung-starten-1">Schritt 3: Anwendung starten</h3>
+<ol type="1">
+<li><p>Machen Sie das Startskript ausführbar:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x run.sh</span></code></pre></div></li>
+<li><p>Starten Sie die Anwendung:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./run.sh</span></span></code></pre></div>
+<p>oder direkt mit Java:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> target/logger-1.0-SNAPSHOT.jar</span></code></pre></div></li>
+</ol>
+<h3 id="schritt-4-als-service-einrichten-optional">Schritt 4: Als
+Service einrichten (optional)</h3>
+<ol type="1">
+<li><p>Erstellen Sie eine Systemd-Service-Datei:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nano /etc/systemd/system/chatgptlogger.service</span></code></pre></div></li>
+<li><p>Fügen Sie den folgenden Inhalt ein:</p>
+<pre><code>[Unit]
+Description=ChatGPT Logger Service
+After=network.target
+
+[Service]
+Type=simple
+User=yourusername
+WorkingDirectory=/path/to/chatgpt-logger
+ExecStart=/usr/bin/java -jar target/logger-1.0-SNAPSHOT.jar
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target</code></pre></li>
+<li><p>Aktivieren und starten Sie den Service:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable chatgptlogger</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl start chatgptlogger</span></code></pre></div></li>
+</ol>
+<h2 id="installation-auf-macos">Installation auf macOS</h2>
+<h3 id="schritt-1-java-jdk-installieren-2">Schritt 1: Java JDK
+installieren</h3>
+<ol type="1">
+<li><p>Installieren Sie Homebrew, falls noch nicht vorhanden:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">/bin/bash</span> <span class="at">-c</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">curl</span> <span class="at">-fsSL</span> https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh<span class="va">)</span><span class="st">&quot;</span></span></code></pre></div></li>
+<li><p>Installieren Sie das Java JDK:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install openjdk@17</span></code></pre></div></li>
+<li><p>Fügen Sie Java zu Ihrem PATH hinzu:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;export PATH=&quot;/usr/local/opt/openjdk@17/bin:$PATH&quot;&#39;</span> <span class="op">&gt;&gt;</span> ~/.zshrc</span></code></pre></div>
+<p>oder für Bash:</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;export PATH=&quot;/usr/local/opt/openjdk@17/bin:$PATH&quot;&#39;</span> <span class="op">&gt;&gt;</span> ~/.bash_profile</span></code></pre></div></li>
+</ol>
+<h3 id="schritt-2-chatgpt-logger-herunterladen-2">Schritt 2: ChatGPT
+Logger herunterladen</h3>
+<ol type="1">
+<li><p>Laden Sie das neueste Release herunter und entpacken Sie es:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-L</span> https://github.com/yourusername/chatgpt-logger/releases/download/v1.0/chatgpt-logger-1.0.tar.gz <span class="at">-o</span> chatgpt-logger.tar.gz</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzvf</span> chatgpt-logger.tar.gz</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> chatgpt-logger</span></code></pre></div></li>
+</ol>
+<h3 id="schritt-3-anwendung-starten-2">Schritt 3: Anwendung starten</h3>
+<ol type="1">
+<li><p>Machen Sie das Startskript ausführbar:</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x run.sh</span></code></pre></div></li>
+<li><p>Starten Sie die Anwendung:</p>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./run.sh</span></span></code></pre></div></li>
+</ol>
+<h2 id="installation-mit-docker">Installation mit Docker</h2>
+<h3 id="voraussetzungen">Voraussetzungen</h3>
+<ul>
+<li>Docker installiert und konfiguriert</li>
+</ul>
+<h3 id="schritt-1-docker-image-bauen">Schritt 1: Docker-Image bauen</h3>
+<ol type="1">
+<li><p>Klonen Sie das Repository:</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/yourusername/chatgpt-logger.git</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> chatgpt-logger</span></code></pre></div></li>
+<li><p>Bauen Sie das Docker-Image:</p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> chatgpt-logger .</span></code></pre></div></li>
+</ol>
+<h3 id="schritt-2-container-starten">Schritt 2: Container starten</h3>
+<ol type="1">
+<li><p>Starten Sie den Container:</p>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">-p</span> 5000:8080 <span class="at">-v</span> <span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span>/data:/opt/app-root/src/data <span class="at">--name</span> chatgpt-logger chatgpt-logger</span></code></pre></div></li>
+<li><p>Überprüfen Sie, ob der Container läuft:</p>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> ps</span></code></pre></div></li>
+</ol>
+<h2 id="überprüfung-der-installation">Überprüfung der Installation</h2>
+<p>Unabhängig von der Installationsmethode können Sie die erfolgreiche
+Installation wie folgt überprüfen:</p>
+<ol type="1">
+<li><p>Öffnen Sie einen Webbrowser und navigieren Sie zu:</p>
+<pre><code>http://localhost:5000</code></pre></li>
+<li><p>Sie sollten die Startseite des ChatGPT Loggers sehen.</p></li>
+<li><p>Testen Sie die grundlegenden Funktionen:</p>
+<ul>
+<li>Erstellen Sie ein neues Chat-Protokoll</li>
+<li>Fügen Sie einen Eintrag hinzu</li>
+<li>Rufen Sie die API-Dokumentation auf (/swagger-ui.html)</li>
+</ul></li>
+</ol>
+<h2 id="fehlerbehebung">Fehlerbehebung</h2>
+<h3 id="problemlösung-1-port-bereits-in-verwendung">Problemlösung 1:
+Port bereits in Verwendung</h3>
+<p><strong>Symptom</strong>: Fehlermeldung: “Port 5000 bereits in
+Verwendung”</p>
+<p><strong>Lösung</strong>: 1. Ändern Sie den Port in der
+<code>application.properties</code>-Datei: <code>server.port=8080</code>
+2. Oder starten Sie die Anwendung mit einem anderen Port:
+<code>java -jar target/logger-1.0-SNAPSHOT.jar --server.port=8080</code></p>
+<h3 id="problemlösung-2-datenbankfehler">Problemlösung 2:
+Datenbankfehler</h3>
+<p><strong>Symptom</strong>: Datenbankbezogene Fehlermeldungen beim
+Start</p>
+<p><strong>Lösung</strong>: 1. Überprüfen Sie, ob das
+<code>data</code>-Verzeichnis existiert und Schreibrechte hat 2. Löschen
+Sie ggf. die bestehende Datenbank, um von vorne zu beginnen:
+<code>rm -rf data/chatgpt-logger-db*</code> 3. Starten Sie die Anwendung
+neu</p>
+<h3 id="problemlösung-3-java-version">Problemlösung 3: Java-Version</h3>
+<p><strong>Symptom</strong>: Fehlermeldung bezüglich der
+Java-Version</p>
+<p><strong>Lösung</strong>: 1. Überprüfen Sie Ihre Java-Version:
+<code>java -version</code> 2. Stellen Sie sicher, dass Sie mindestens
+Java 17 verwenden. 3. Falls eine ältere Version verwendet wird,
+aktualisieren Sie Ihre Java-Installation.</p>
+<h3 id="weitere-unterstützung">Weitere Unterstützung</h3>
+<p>Wenn Sie weitere Unterstützung benötigen, besuchen Sie bitte: - Die
+<a
+href="https://github.com/yourusername/chatgpt-logger/issues">Problemseite</a>
+auf GitHub - Das <a
+href="https://github.com/yourusername/chatgpt-logger/discussions">Diskussionsforum</a>
+- Kontaktieren Sie den Support unter support@example.com</p>

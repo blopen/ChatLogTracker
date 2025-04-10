@@ -1,0 +1,278 @@
+<h1 id="chatgpt-logger---benutzeranleitung">ChatGPT Logger -
+Benutzeranleitung</h1>
+<h2 id="einführung">Einführung</h2>
+<p>Willkommen zur Benutzeranleitung des ChatGPT Loggers! Diese Anleitung
+führt Sie durch die Verwendung der Anwendung und erklärt alle
+verfügbaren Funktionen.</p>
+<h2 id="inhaltsverzeichnis">Inhaltsverzeichnis</h2>
+<ol type="1">
+<li><a href="#überblick">Überblick</a></li>
+<li><a href="#erste-schritte">Erste Schritte</a></li>
+<li><a href="#die-benutzeroberfläche">Die Benutzeroberfläche</a></li>
+<li><a href="#chat-protokolle-verwalten">Chat-Protokolle
+verwalten</a></li>
+<li><a href="#chat-einträge-verwalten">Chat-Einträge verwalten</a></li>
+<li><a href="#suchen-und-filtern">Suchen und Filtern</a></li>
+<li><a href="#exportieren-und-importieren">Exportieren und
+Importieren</a></li>
+<li><a href="#api-nutzung">API-Nutzung</a></li>
+<li><a href="#tipps-und-tricks">Tipps und Tricks</a></li>
+<li><a href="#fehlerbehebung">Fehlerbehebung</a></li>
+</ol>
+<h2 id="überblick">Überblick</h2>
+<p>Der ChatGPT Logger ist eine Anwendung zum Protokollieren und
+Archivieren von ChatGPT-Interaktionen. Mit dieser Anwendung können
+Sie:</p>
+<ul>
+<li>Chat-Protokolle erstellen und verwalten</li>
+<li>Eingaben und Ausgaben von ChatGPT speichern</li>
+<li>Nach bestimmten Inhalten suchen</li>
+<li>Protokolle in verschiedene Formate exportieren</li>
+<li>Über eine REST API programmgesteuert auf die Daten zugreifen</li>
+</ul>
+<h2 id="erste-schritte">Erste Schritte</h2>
+<h3 id="zugriff-auf-die-anwendung">Zugriff auf die Anwendung</h3>
+<p>Öffnen Sie einen Webbrowser und navigieren Sie zur URL der
+Anwendung:</p>
+<ul>
+<li>Lokale Installation: <a
+href="http://localhost:5000">http://localhost:5000</a></li>
+<li>Serverinstallation: Die URL, die Ihnen vom Administrator mitgeteilt
+wurde</li>
+</ul>
+<p>Sie sollten die Startseite des ChatGPT Loggers sehen, die eine Liste
+aller vorhandenen Chat-Protokolle anzeigt.</p>
+<h3 id="navigation">Navigation</h3>
+<p>Die Anwendung verfügt über eine Navigationsleiste am oberen Rand, die
+folgende Optionen bietet:</p>
+<ul>
+<li><strong>Dashboard</strong>: Übersicht über alle Chat-Protokolle</li>
+<li><strong>Neues Protokoll</strong>: Erstellen eines neuen
+Chat-Protokolls</li>
+<li><strong>Suche</strong>: Suchen in allen Chat-Protokollen</li>
+<li><strong>API-Dokumentation</strong>: Zugriff auf die
+API-Dokumentation</li>
+<li><strong>Datenbank</strong>: Informationen zur Datenbank (nur für
+Administratoren)</li>
+</ul>
+<h2 id="die-benutzeroberfläche">Die Benutzeroberfläche</h2>
+<h3 id="dashboard">Dashboard</h3>
+<p>Das Dashboard ist die Hauptseite der Anwendung und zeigt eine
+Übersicht aller Chat-Protokolle. Für jedes Protokoll werden folgende
+Informationen angezeigt:</p>
+<ul>
+<li><strong>Name</strong>: Der Name des Protokolls</li>
+<li><strong>Erstellungsdatum</strong>: Wann das Protokoll erstellt
+wurde</li>
+<li><strong>Anzahl der Einträge</strong>: Wie viele Interaktionen im
+Protokoll enthalten sind</li>
+<li><strong>Aktionen</strong>: Schaltflächen zum Anzeigen, Bearbeiten
+oder Löschen des Protokolls</li>
+</ul>
+<h3 id="detailansicht">Detailansicht</h3>
+<p>Die Detailansicht zeigt den Inhalt eines Chat-Protokolls an. Hier
+sehen Sie alle Eingaben und Ausgaben in chronologischer Reihenfolge.
+Jeder Eintrag besteht aus:</p>
+<ul>
+<li><strong>Zeitstempel</strong>: Wann der Eintrag erstellt wurde</li>
+<li><strong>Eingabe</strong>: Die Anfrage an ChatGPT</li>
+<li><strong>Ausgabe</strong>: Die Antwort von ChatGPT</li>
+<li><strong>Aktionen</strong>: Schaltflächen zum Bearbeiten oder Löschen
+des Eintrags</li>
+</ul>
+<h2 id="chat-protokolle-verwalten">Chat-Protokolle verwalten</h2>
+<h3 id="neues-protokoll-erstellen">Neues Protokoll erstellen</h3>
+<p>Um ein neues Chat-Protokoll zu erstellen:</p>
+<ol type="1">
+<li>Klicken Sie auf “Neues Protokoll” in der Navigationsleiste</li>
+<li>Geben Sie einen Namen für das Protokoll ein</li>
+<li>Klicken Sie auf “Erstellen”</li>
+</ol>
+<p>Sie werden zur Detailansicht des neuen Protokolls weitergeleitet, wo
+Sie nun Einträge hinzufügen können.</p>
+<h3 id="protokoll-bearbeiten">Protokoll bearbeiten</h3>
+<p>Um den Namen eines Protokolls zu ändern:</p>
+<ol type="1">
+<li>Klicken Sie auf das Bearbeiten-Symbol (Stift) neben dem Protokoll im
+Dashboard</li>
+<li>Geben Sie den neuen Namen ein</li>
+<li>Klicken Sie auf “Speichern”</li>
+</ol>
+<h3 id="protokoll-löschen">Protokoll löschen</h3>
+<p>Um ein Protokoll zu löschen:</p>
+<ol type="1">
+<li>Klicken Sie auf das Löschen-Symbol (Mülleimer) neben dem Protokoll
+im Dashboard</li>
+<li>Bestätigen Sie die Löschung im Dialog</li>
+</ol>
+<p><strong>Hinweis</strong>: Diese Aktion kann nicht rückgängig gemacht
+werden. Alle Einträge im Protokoll werden ebenfalls gelöscht.</p>
+<h2 id="chat-einträge-verwalten">Chat-Einträge verwalten</h2>
+<h3 id="neuen-eintrag-hinzufügen">Neuen Eintrag hinzufügen</h3>
+<p>Um einen neuen Eintrag zu einem Protokoll hinzuzufügen:</p>
+<ol type="1">
+<li>Navigieren Sie zur Detailansicht des Protokolls</li>
+<li>Scrollen Sie zum Ende der Seite</li>
+<li>Geben Sie den Text der Anfrage in das Feld “Eingabe” ein</li>
+<li>Geben Sie die Antwort in das Feld “Ausgabe” ein</li>
+<li>Klicken Sie auf “Hinzufügen”</li>
+</ol>
+<p>Der neue Eintrag wird sofort zur Liste der Einträge hinzugefügt.</p>
+<h3 id="eintrag-bearbeiten">Eintrag bearbeiten</h3>
+<p>Um einen bestehenden Eintrag zu bearbeiten:</p>
+<ol type="1">
+<li>Klicken Sie auf das Bearbeiten-Symbol (Stift) neben dem Eintrag</li>
+<li>Ändern Sie die Eingabe und/oder Ausgabe</li>
+<li>Klicken Sie auf “Speichern”</li>
+</ol>
+<h3 id="eintrag-löschen">Eintrag löschen</h3>
+<p>Um einen Eintrag zu löschen:</p>
+<ol type="1">
+<li>Klicken Sie auf das Löschen-Symbol (Mülleimer) neben dem
+Eintrag</li>
+<li>Bestätigen Sie die Löschung im Dialog</li>
+</ol>
+<h2 id="suchen-und-filtern">Suchen und Filtern</h2>
+<h3 id="volltextsuche">Volltextsuche</h3>
+<p>Um in allen Protokollen zu suchen:</p>
+<ol type="1">
+<li>Klicken Sie auf “Suche” in der Navigationsleiste</li>
+<li>Geben Sie den Suchbegriff ein</li>
+<li>Klicken Sie auf “Suchen”</li>
+</ol>
+<p>Die Ergebnisse zeigen alle Einträge, deren Eingabe oder Ausgabe den
+Suchbegriff enthält.</p>
+<h3 id="filtern-nach-datum">Filtern nach Datum</h3>
+<p>Um Einträge nach Datum zu filtern:</p>
+<ol type="1">
+<li>Verwenden Sie die Datumsfelder auf der Suchseite</li>
+<li>Wählen Sie ein Start- und Enddatum aus</li>
+<li>Klicken Sie auf “Filtern”</li>
+</ol>
+<h3 id="erweiterte-suche">Erweiterte Suche</h3>
+<p>Für komplexere Suchanfragen können Sie die erweiterte Suche
+verwenden:</p>
+<ol type="1">
+<li>Klicken Sie auf “Erweiterte Suche”</li>
+<li>Stellen Sie die gewünschten Filter ein (Protokollname, Datum,
+Inhalt, etc.)</li>
+<li>Klicken Sie auf “Suchen”</li>
+</ol>
+<h2 id="exportieren-und-importieren">Exportieren und Importieren</h2>
+<h3 id="protokoll-exportieren">Protokoll exportieren</h3>
+<p>Um ein Protokoll zu exportieren:</p>
+<ol type="1">
+<li>Navigieren Sie zur Detailansicht des Protokolls</li>
+<li>Klicken Sie auf “Exportieren”</li>
+<li>Wählen Sie das gewünschte Format (JSON, XML, CSV, PDF)</li>
+<li>Klicken Sie auf “Download”</li>
+</ol>
+<p>Die Datei wird auf Ihren Computer heruntergeladen.</p>
+<h3 id="mehrere-protokolle-exportieren">Mehrere Protokolle
+exportieren</h3>
+<p>Um mehrere Protokolle gleichzeitig zu exportieren:</p>
+<ol type="1">
+<li>Wählen Sie im Dashboard die zu exportierenden Protokolle aus
+(Checkboxen)</li>
+<li>Klicken Sie auf “Ausgewählte exportieren”</li>
+<li>Wählen Sie das gewünschte Format</li>
+<li>Klicken Sie auf “Download”</li>
+</ol>
+<h3 id="protokoll-importieren">Protokoll importieren</h3>
+<p>Um ein Protokoll zu importieren:</p>
+<ol type="1">
+<li>Klicken Sie im Dashboard auf “Importieren”</li>
+<li>Wählen Sie die zu importierende Datei aus (JSON oder XML)</li>
+<li>Klicken Sie auf “Hochladen”</li>
+<li>Überprüfen Sie die importierten Daten und klicken Sie auf
+“Bestätigen”</li>
+</ol>
+<h2 id="api-nutzung">API-Nutzung</h2>
+<p>Der ChatGPT Logger bietet eine REST API für die programmatische
+Nutzung.</p>
+<h3 id="api-dokumentation">API-Dokumentation</h3>
+<p>Die vollständige API-Dokumentation finden Sie unter:</p>
+<ul>
+<li>Lokal: <a
+href="http://localhost:5000/swagger-ui.html">http://localhost:5000/swagger-ui.html</a></li>
+<li>Server: Ihre-Server-URL/swagger-ui.html</li>
+</ul>
+<h3 id="basis-url">Basis-URL</h3>
+<p>Die Basis-URL für alle API-Anfragen ist:</p>
+<pre><code>http://localhost:5000/api</code></pre>
+<h3 id="authentifizierung">Authentifizierung</h3>
+<p>Derzeit erfordert die API keine Authentifizierung. In zukünftigen
+Versionen wird eine Authentifizierung implementiert.</p>
+<h3 id="häufig-verwendete-endpunkte">Häufig verwendete Endpunkte</h3>
+<h4 id="alle-protokolle-abrufen">Alle Protokolle abrufen</h4>
+<pre><code>GET /api/logs</code></pre>
+<h4 id="neues-protokoll-erstellen-1">Neues Protokoll erstellen</h4>
+<pre><code>POST /api/logs?name=Mein%20Protokoll</code></pre>
+<h4 id="protokoll-abrufen">Protokoll abrufen</h4>
+<pre><code>GET /api/logs/{logId}</code></pre>
+<h4 id="eintrag-hinzufügen">Eintrag hinzufügen</h4>
+<pre><code>POST /api/logs/{logId}/entries</code></pre>
+<p>Mit dem folgenden JSON-Body:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;input&quot;</span><span class="fu">:</span> <span class="st">&quot;Meine Frage an ChatGPT&quot;</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;output&quot;</span><span class="fu">:</span> <span class="st">&quot;Die Antwort von ChatGPT&quot;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h2 id="tipps-und-tricks">Tipps und Tricks</h2>
+<h3 id="tastenkombinationen">Tastenkombinationen</h3>
+<ul>
+<li><strong>Strg+N</strong>: Neues Protokoll erstellen</li>
+<li><strong>Strg+S</strong>: Aktuelles Formular speichern</li>
+<li><strong>Strg+F</strong>: Suche öffnen</li>
+<li><strong>Esc</strong>: Dialog schließen</li>
+</ul>
+<h3 id="protokolle-organisieren">Protokolle organisieren</h3>
+<p>Verwenden Sie ein konsistentes Benennungsschema für Ihre Protokolle,
+z.B.:</p>
+<ul>
+<li>YYYY-MM-DD - Thema</li>
+<li>Projekt - Thema</li>
+<li>Kunde - Projekt - Thema</li>
+</ul>
+<h3 id="große-protokolle">Große Protokolle</h3>
+<p>Bei sehr großen Protokollen mit vielen Einträgen:</p>
+<ul>
+<li>Teilen Sie die Protokolle in kleinere, thematisch zusammenhängende
+Protokolle auf</li>
+<li>Verwenden Sie die Exportfunktion, um ältere Protokolle zu sichern
+und aus der aktiven Datenbank zu entfernen</li>
+<li>Nutzen Sie die Suchfunktion, um spezifische Informationen zu
+finden</li>
+</ul>
+<h2 id="fehlerbehebung">Fehlerbehebung</h2>
+<h3 id="häufige-probleme">Häufige Probleme</h3>
+<h4 id="seite-lädt-nicht">Seite lädt nicht</h4>
+<ul>
+<li>Überprüfen Sie Ihre Internetverbindung</li>
+<li>Stellen Sie sicher, dass die URL korrekt ist</li>
+<li>Prüfen Sie, ob der Server läuft</li>
+</ul>
+<h4 id="änderungen-werden-nicht-gespeichert">Änderungen werden nicht
+gespeichert</h4>
+<ul>
+<li>Überprüfen Sie, ob Sie die Speichern-Schaltfläche geklickt
+haben</li>
+<li>Löschen Sie den Browser-Cache und versuchen Sie es erneut</li>
+<li>Prüfen Sie, ob die Datenbank schreibgeschützt ist</li>
+</ul>
+<h4 id="export-funktioniert-nicht">Export funktioniert nicht</h4>
+<ul>
+<li>Stellen Sie sicher, dass Sie die richtige Export-Option gewählt
+haben</li>
+<li>Überprüfen Sie, ob Ihr Browser Downloads blockiert</li>
+<li>Versuchen Sie ein anderes Exportformat</li>
+</ul>
+<h3 id="support-kontaktieren">Support kontaktieren</h3>
+<p>Wenn Sie weitere Hilfe benötigen, kontaktieren Sie uns:</p>
+<ul>
+<li>Erstellen Sie ein Issue auf GitHub</li>
+<li>Senden Sie eine E-Mail an support@lopez.codes (nur bei kommerzieller
+Nutzung)</li>
+<li>Besuchen Sie das Support-Forum unter <a
+href="https://forum.lopez.codes">forum.lopez.codes</a></li>
+</ul>

@@ -1,0 +1,390 @@
+<h1 id="chatgpt-logger---deployment-anleitung">ChatGPT Logger -
+Deployment-Anleitung</h1>
+<h2 id="einführung">Einführung</h2>
+<p>Diese Anleitung beschreibt das Deployment des ChatGPT Loggers auf
+verschiedenen Plattformen und in unterschiedlichen Umgebungen. Sie
+erhalten detaillierte Informationen zu Produktions-Deployments,
+Skalierung und Monitoring.</p>
+<h2 id="inhaltsverzeichnis">Inhaltsverzeichnis</h2>
+<ol type="1">
+<li><a href="#deployment-optionen">Deployment-Optionen</a></li>
+<li><a href="#vorbereitung-für-das-deployment">Vorbereitung für das
+Deployment</a></li>
+<li><a href="#deployment-auf-einem-standard-server">Deployment auf einem
+Standard-Server</a></li>
+<li><a href="#deployment-mit-docker">Deployment mit Docker</a></li>
+<li><a href="#deployment-auf-red-hat-openshift">Deployment auf Red Hat
+OpenShift</a></li>
+<li><a href="#konfiguration-für-die-produktion">Konfiguration für die
+Produktion</a></li>
+<li><a href="#skalierung">Skalierung</a></li>
+<li><a href="#monitoring-und-logging">Monitoring und Logging</a></li>
+<li><a href="#backup-und-wiederherstellung">Backup und
+Wiederherstellung</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ol>
+<h2 id="deployment-optionen">Deployment-Optionen</h2>
+<p>Der ChatGPT Logger kann auf verschiedene Arten bereitgestellt
+werden:</p>
+<ol type="1">
+<li><strong>Standard-Server</strong>: Direktes Deployment auf einem
+Server mit Java</li>
+<li><strong>Docker</strong>: Containerisiertes Deployment mit
+Docker</li>
+<li><strong>OpenShift</strong>: Deployment auf einem Red Hat
+OpenShift-Cluster</li>
+<li><strong>Kubernetes</strong>: Deployment auf einem
+Kubernetes-Cluster</li>
+<li><strong>PaaS</strong>: Deployment auf
+Platform-as-a-Service-Anbietern</li>
+</ol>
+<p>Diese Anleitung konzentriert sich auf die ersten drei Optionen, da
+diese am häufigsten verwendet werden.</p>
+<h2 id="vorbereitung-für-das-deployment">Vorbereitung für das
+Deployment</h2>
+<p>Unabhängig von der Deployment-Methode sollten Sie folgende
+Vorbereitungen treffen:</p>
+<h3 id="anwendung-bauen">Anwendung bauen</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> clean package <span class="at">-DskipTests</span></span></code></pre></div>
+<p>Dies erstellt die JAR-Datei
+<code>target/logger-1.0-SNAPSHOT.jar</code>.</p>
+<h3 id="konfiguration-anpassen">Konfiguration anpassen</h3>
+<p>Erstellen Sie eine produktionsspezifische
+<code>application-prod.properties</code>:</p>
+<pre class="properties"><code># Server-Konfiguration
+server.port=8080
+server.address=0.0.0.0
+
+# Datenbank-Konfiguration - Anpassen an Ihren Datenbankpfad
+spring.datasource.url=jdbc:h2:file:/path/to/data/chatgpt-logger-db
+spring.datasource.username=sa
+spring.datasource.password=secure_password_here
+
+# H2 Console in Produktion deaktivieren
+spring.h2.console.enabled=false
+
+# Logging-Konfiguration
+logging.level.root=WARN
+logging.level.com.chatgpt.logger=INFO
+logging.file.name=/var/log/chatgpt-logger.log
+
+# Performance-Optimierungen
+spring.jpa.properties.hibernate.jdbc.batch_size=20
+spring.jpa.properties.hibernate.order_inserts=true
+spring.jpa.properties.hibernate.order_updates=true</code></pre>
+<h2 id="deployment-auf-einem-standard-server">Deployment auf einem
+Standard-Server</h2>
+<h3 id="voraussetzungen">Voraussetzungen</h3>
+<ul>
+<li>Linux-, Windows- oder macOS-Server</li>
+<li>Java 17 oder höher installiert</li>
+<li>Ausreichende Berechtigungen zum Starten eines Dienstes</li>
+</ul>
+<h3 id="schritte">Schritte</h3>
+<h4 id="jar-datei-übertragen">1. JAR-Datei übertragen</h4>
+<p>Kopieren Sie die JAR-Datei und Konfigurationsdateien auf den
+Server:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> target/logger-1.0-SNAPSHOT.jar user@server:/opt/chatgpt-logger/</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> application-prod.properties user@server:/opt/chatgpt-logger/</span></code></pre></div>
+<h4 id="datenverzeichnis-erstellen">2. Datenverzeichnis erstellen</h4>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> user@server <span class="st">&quot;mkdir -p /opt/chatgpt-logger/data&quot;</span></span></code></pre></div>
+<h4 id="startup-skript-erstellen">3. Startup-Skript erstellen</h4>
+<p>Erstellen Sie eine Datei <code>start.sh</code>:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> /opt/chatgpt-logger/logger-1.0-SNAPSHOT.jar <span class="dt">\</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--spring.config.location</span><span class="op">=</span>file:/opt/chatgpt-logger/application-prod.properties <span class="dt">\</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--spring.profiles.active</span><span class="op">=</span>prod</span></code></pre></div>
+<p>Machen Sie das Skript ausführbar:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x /opt/chatgpt-logger/start.sh</span></code></pre></div>
+<h4 id="systemd-service-einrichten-linux">4. Systemd-Service einrichten
+(Linux)</h4>
+<p>Erstellen Sie eine Datei
+<code>/etc/systemd/system/chatgpt-logger.service</code>:</p>
+<pre><code>[Unit]
+Description=ChatGPT Logger Service
+After=network.target
+
+[Service]
+User=chatgpt
+WorkingDirectory=/opt/chatgpt-logger
+ExecStart=/opt/chatgpt-logger/start.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<p>Aktivieren und starten Sie den Service:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> daemon-reload</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> enable chatgpt-logger</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> start chatgpt-logger</span></code></pre></div>
+<h4 id="service-status-überprüfen">5. Service-Status überprüfen</h4>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status chatgpt-logger</span></code></pre></div>
+<h2 id="deployment-mit-docker">Deployment mit Docker</h2>
+<h3 id="voraussetzungen-1">Voraussetzungen</h3>
+<ul>
+<li>Docker-Engine installiert</li>
+<li>Grundlegende Docker-Kenntnisse</li>
+</ul>
+<h3 id="schritte-1">Schritte</h3>
+<h4 id="docker-image-erstellen">1. Docker-Image erstellen</h4>
+<p>Die Anwendung enthält bereits ein Dockerfile. Bauen Sie das
+Image:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> chatgpt-logger:latest .</span></code></pre></div>
+<h4 id="datenverzeichnis-auf-dem-host-erstellen">2. Datenverzeichnis auf
+dem Host erstellen</h4>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /data/chatgpt-logger</span></code></pre></div>
+<h4 id="container-starten">3. Container starten</h4>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="dt">\</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--name</span> chatgpt-logger <span class="dt">\</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> 8080:8080 <span class="dt">\</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-v</span> /data/chatgpt-logger:/opt/app-root/src/data <span class="dt">\</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> <span class="st">&quot;SPRING_PROFILES_ACTIVE=prod&quot;</span> <span class="dt">\</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  chatgpt-logger:latest</span></code></pre></div>
+<h4 id="container-status-überprüfen">4. Container-Status überprüfen</h4>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> ps</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> logs chatgpt-logger</span></code></pre></div>
+<h3 id="docker-compose-optional">Docker Compose (Optional)</h3>
+<p>Erstellen Sie eine <code>docker-compose.yml</code>-Datei für eine
+einfachere Verwaltung:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;3&#39;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">chatgpt-logger</span><span class="kw">:</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">build</span><span class="kw">:</span><span class="at"> .</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> chatgpt-logger:latest</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;8080:8080&quot;</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> /data/chatgpt-logger:/opt/app-root/src/data</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> SPRING_PROFILES_ACTIVE=prod</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> always</span></span></code></pre></div>
+<p>Starten Sie die Anwendung mit:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker-compose</span> up <span class="at">-d</span></span></code></pre></div>
+<h2 id="deployment-auf-red-hat-openshift">Deployment auf Red Hat
+OpenShift</h2>
+<h3 id="voraussetzungen-2">Voraussetzungen</h3>
+<ul>
+<li>Zugang zu einem OpenShift-Cluster</li>
+<li>OpenShift CLI (<code>oc</code>) installiert und konfiguriert</li>
+<li>Bei OpenShift angemeldet (<code>oc login</code>)</li>
+</ul>
+<h3 id="schritte-2">Schritte</h3>
+<h4 id="anmelden-bei-openshift">1. Anmelden bei OpenShift</h4>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> login <span class="op">&lt;</span>cluster-url<span class="op">&gt;</span> --token=<span class="op">&lt;</span>token<span class="op">&gt;</span></span></code></pre></div>
+<h4 id="projekt-erstellen-oder-auswählen">2. Projekt erstellen oder
+auswählen</h4>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> new-project chatgpt-logger</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co"># oder ein bestehendes Projekt verwenden</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># oc project chatgpt-logger</span></span></code></pre></div>
+<h4 id="deployment-mit-dem-vorgefertigten-skript">3. Deployment mit dem
+vorgefertigten Skript</h4>
+<p>Verwenden Sie das bereitgestellte Deployment-Skript:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./openshift/deploy.sh</span></span></code></pre></div>
+<p>Das Skript führt folgende Schritte aus: - Überprüft die
+OpenShift-Anmeldung - Erstellt oder verwendet den angegebenen Namespace
+- Baut die Anwendung mit Maven - Erstellt den Image Stream - Baut und
+pusht das Docker-Image - Wendet die Kubernetes-Manifeste (ConfigMap,
+PVC, Deployment, Service, Route) an - Zeigt den Status des Deployments
+an</p>
+<h4 id="manuelle-deployment-schritte-alternativ">4. Manuelle
+Deployment-Schritte (alternativ)</h4>
+<p>Wenn Sie das Deployment manuell durchführen möchten:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. ConfigMap anwenden</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> apply <span class="at">-f</span> openshift/configmap.yaml</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. PVC erstellen</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> apply <span class="at">-f</span> openshift/pvc.yaml</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Deployment erstellen</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> apply <span class="at">-f</span> openshift/deployment.yaml</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Service erstellen</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> apply <span class="at">-f</span> openshift/service.yaml</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Route erstellen</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> apply <span class="at">-f</span> openshift/route.yaml</span></code></pre></div>
+<h4 id="status-überprüfen">5. Status überprüfen</h4>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pods anzeigen</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> get pods</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Pod-Logs anzeigen</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> logs <span class="op">&lt;</span>pod-name<span class="op">&gt;</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Route-URL anzeigen</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> get route chatgpt-logger <span class="at">-o</span> jsonpath=<span class="st">&#39;{.spec.host}&#39;</span></span></code></pre></div>
+<h2 id="konfiguration-für-die-produktion">Konfiguration für die
+Produktion</h2>
+<p>Für Produktionsumgebungen sollten Sie folgende Konfigurationen
+vornehmen:</p>
+<h3 id="sicherheit">Sicherheit</h3>
+<ol type="1">
+<li><p><strong>Sichere Passwörter</strong>: Ändern Sie das
+Standard-Datenbankpasswort:</p>
+<pre class="properties"><code>spring.datasource.password=sicheres_komplexes_passwort</code></pre></li>
+<li><p><strong>HTTPS aktivieren</strong>: Konfigurieren Sie SSL/TLS:</p>
+<pre class="properties"><code>server.ssl.key-store=classpath:keystore.p12
+server.ssl.key-store-password=password
+server.ssl.key-store-type=PKCS12
+server.ssl.key-alias=tomcat
+server.port=8443</code></pre></li>
+<li><p><strong>H2-Konsole</strong>: In Produktionsumgebungen
+deaktivieren:</p>
+<pre class="properties"><code>spring.h2.console.enabled=false</code></pre></li>
+</ol>
+<h3 id="performance">Performance</h3>
+<ol type="1">
+<li><p><strong>JVM-Optimierungen</strong>: Fügen Sie JVM-Flags
+hinzu:</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-Xms512m</span> <span class="at">-Xmx1024m</span> <span class="at">-XX:+UseG1GC</span> <span class="at">-jar</span> logger-1.0-SNAPSHOT.jar</span></code></pre></div></li>
+<li><p><strong>Datenbankoptimierungen</strong>:</p>
+<pre class="properties"><code>spring.jpa.properties.hibernate.jdbc.batch_size=20
+spring.jpa.properties.hibernate.order_inserts=true
+spring.datasource.hikari.maximum-pool-size=10</code></pre></li>
+<li><p><strong>Caching aktivieren</strong>:</p>
+<pre class="properties"><code>spring.jpa.properties.hibernate.cache.use_second_level_cache=true
+spring.jpa.properties.hibernate.cache.region.factory_class=org.hibernate.cache.ehcache.EhCacheRegionFactory</code></pre></li>
+</ol>
+<h2 id="skalierung">Skalierung</h2>
+<h3 id="horizontale-skalierung">Horizontale Skalierung</h3>
+<p>Bei der Verwendung von OpenShift oder Kubernetes können Sie das
+Deployment horizontal skalieren:</p>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Anzahl der Replicas auf 3 erhöhen</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> scale deployment chatgpt-logger <span class="at">--replicas</span><span class="op">=</span>3</span></code></pre></div>
+<p>Beachten Sie: Bei Verwendung einer dateibasierten H2-Datenbank müssen
+Sie auf eine zentrale Datenbank umsteigen, wenn Sie horizontal skalieren
+möchten, z.B. PostgreSQL oder MySQL.</p>
+<h3 id="vertikale-skalierung">Vertikale Skalierung</h3>
+<p>Wenn Sie mehr Ressourcen pro Instance benötigen:</p>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ressourcen in deployment.yaml anpassen</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="ex">resources:</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">requests:</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">cpu:</span> <span class="st">&quot;500m&quot;</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="ex">memory:</span> <span class="st">&quot;1Gi&quot;</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="ex">limits:</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    <span class="ex">cpu:</span> <span class="st">&quot;1000m&quot;</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    <span class="ex">memory:</span> <span class="st">&quot;2Gi&quot;</span></span></code></pre></div>
+<h2 id="monitoring-und-logging">Monitoring und Logging</h2>
+<h3 id="spring-boot-actuator">Spring Boot Actuator</h3>
+<p>Die Anwendung ist mit Spring Boot Actuator für Monitoring
+konfiguriert:</p>
+<pre class="properties"><code>management.endpoints.web.exposure.include=health,info,metrics,prometheus
+management.endpoint.health.show-details=always</code></pre>
+<p>Metriken sind verfügbar unter: <code>/actuator/metrics</code>
+Health-Status ist verfügbar unter: <code>/actuator/health</code></p>
+<h3 id="prometheus-und-grafana">Prometheus und Grafana</h3>
+<p>Für erweitertes Monitoring können Sie Prometheus und Grafana
+einrichten:</p>
+<ol type="1">
+<li><p>Prometheus-Konfiguration:</p>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scrape_configs</span><span class="kw">:</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">job_name</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;chatgpt-logger&#39;</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">metrics_path</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;/actuator/prometheus&#39;</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">static_configs</span><span class="kw">:</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">targets</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&#39;chatgpt-logger:8080&#39;</span><span class="kw">]</span></span></code></pre></div></li>
+<li><p>Grafana-Dashboard einrichten mit Dashboards für
+JVM-Metriken</p></li>
+</ol>
+<h3 id="logging-konfiguration">Logging-Konfiguration</h3>
+<ol type="1">
+<li><p>Logausgabe in eine Datei:</p>
+<pre class="properties"><code>logging.file.name=/var/log/chatgpt-logger.log
+logging.pattern.file=%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n</code></pre></li>
+<li><p>Externe Logging-Systeme wie ELK (Elasticsearch, Logstash, Kibana)
+oder Splunk anbinden.</p></li>
+</ol>
+<h2 id="backup-und-wiederherstellung">Backup und Wiederherstellung</h2>
+<h3 id="datenbank-backup">Datenbank-Backup</h3>
+<p>Regelmäßige Backups der H2-Datenbank durchführen:</p>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stoppen Sie die Anwendung</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> stop chatgpt-logger</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Backup erstellen</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-r</span> /data/chatgpt-logger-db<span class="pp">*</span> /backup/<span class="va">$(</span><span class="fu">date</span> +%Y%m%d<span class="va">)</span>/</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Anwendung neu starten</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> start chatgpt-logger</span></code></pre></div>
+<h3 id="automatisches-backup">Automatisches Backup</h3>
+<p>Erstellen Sie ein Cron-Job für automatische Backups:</p>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">0</span> 2 <span class="pp">*</span> <span class="pp">*</span> <span class="pp">*</span> /path/to/backup-script.sh</span></code></pre></div>
+<h3 id="wiederherstellung">Wiederherstellung</h3>
+<p>Im Falle eines Datenverlusts:</p>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Anwendung stoppen</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> stop chatgpt-logger</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Bestehende Datenbank sichern</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> /data/chatgpt-logger-db<span class="pp">*</span> /data/backup/</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Backup wiederherstellen</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-r</span> /backup/20250401/chatgpt-logger-db<span class="pp">*</span> /data/</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Anwendung starten</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> start chatgpt-logger</span></code></pre></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="häufige-probleme-und-lösungen">Häufige Probleme und
+Lösungen</h3>
+<ol type="1">
+<li><strong>Anwendung startet nicht</strong>:
+<ul>
+<li>Überprüfen Sie Java-Version: <code>java -version</code></li>
+<li>Prüfen Sie die Logs: <code>journalctl -u chatgpt-logger</code></li>
+<li>Überprüfen Sie freien Speicherplatz: <code>df -h</code></li>
+</ul></li>
+<li><strong>Datenbank-Probleme</strong>:
+<ul>
+<li>Prüfen Sie Datenbankrechte: <code>ls -la /data/</code></li>
+<li>Überprüfen Sie, ob die Datenbank gesperrt ist:
+<code>lsof | grep chatgpt-logger-db</code></li>
+</ul></li>
+<li><strong>Performance-Probleme</strong>:
+<ul>
+<li>Überwachen Sie die CPU- und Speichernutzung: <code>top</code></li>
+<li>Prüfen Sie die JVM-Metriken: <code>/actuator/metrics</code></li>
+<li>Analysieren Sie die Datenbank mit Profiling-Tools</li>
+</ul></li>
+</ol>
+<h3 id="openshift-spezifische-probleme">OpenShift-spezifische
+Probleme</h3>
+<ol type="1">
+<li><p><strong>Pod startet nicht</strong>:</p>
+<div class="sourceCode" id="cb35"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> describe pod <span class="op">&lt;</span>pod-name<span class="op">&gt;</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> logs <span class="op">&lt;</span>pod-name<span class="op">&gt;</span></span></code></pre></div></li>
+<li><p><strong>PVC-Probleme</strong>:</p>
+<div class="sourceCode" id="cb36"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> get pvc</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> describe pvc chatgpt-logger-pvc</span></code></pre></div></li>
+<li><p><strong>Route nicht erreichbar</strong>:</p>
+<div class="sourceCode" id="cb37"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> get route</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> describe route chatgpt-logger</span></code></pre></div></li>
+</ol>
+<h3 id="support-kontaktieren">Support kontaktieren</h3>
+<p>Bei anhaltenden Problemen können Sie: - Ein Issue auf GitHub
+erstellen - Die Dokumentation auf der Projekt-Website konsultieren -
+Support unter support@lopez.codes kontaktieren (nur für kommerzielle
+Lizenzen)</p>
