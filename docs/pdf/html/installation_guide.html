@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ChatGPT Logger - Installation Guide</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ChatGPT Logger - Installation Guide</h1>
+</header>
+<h1 id="chatgpt-logger---installationsanleitung">ChatGPT Logger -
+Installationsanleitung</h1>
+<h2 id="einführung">Einführung</h2>
+<p>Diese Anleitung beschreibt die verschiedenen Möglichkeiten zur
+Installation und Einrichtung des ChatGPT Loggers. Sie erhalten
+schrittweise Anleitungen für verschiedene Installationsmethoden und
+Umgebungen.</p>
+<h2 id="inhaltsverzeichnis">Inhaltsverzeichnis</h2>
+<ol type="1">
+<li><a href="#voraussetzungen">Voraussetzungen</a></li>
+<li><a href="#installation-als-jar-anwendung">Installation als
+JAR-Anwendung</a></li>
+<li><a href="#installation-mit-docker">Installation mit Docker</a></li>
+<li><a href="#installation-auf-openshift">Installation auf
+OpenShift</a></li>
+<li><a href="#installation-auf-tomcat-server">Installation auf
+Tomcat-Server</a></li>
+<li><a href="#konfiguration-nach-der-installation">Konfiguration nach
+der Installation</a></li>
+<li><a href="#überprüfung-der-installation">Überprüfung der
+Installation</a></li>
+<li><a href="#fehlerbehebung">Fehlerbehebung</a></li>
+</ol>
+<h2 id="voraussetzungen">Voraussetzungen</h2>
+<p>Bevor Sie mit der Installation beginnen, stellen Sie sicher, dass Ihr
+System die folgenden Voraussetzungen erfüllt:</p>
+<h3 id="allgemeine-voraussetzungen">Allgemeine Voraussetzungen</h3>
+<ul>
+<li>Java 17 oder höher</li>
+<li>Mindestens 512 MB RAM (empfohlen: 1 GB)</li>
+<li>Mindestens 200 MB freier Festplattenspeicher (zusätzlicher Speicher
+für Daten)</li>
+<li>Internetverbindung für den Zugriff auf Maven-Repositories (nur für
+Build)</li>
+</ul>
+<h3
+id="spezifische-voraussetzungen-je-nach-installationsmethode">Spezifische
+Voraussetzungen je nach Installationsmethode</h3>
+<ul>
+<li><strong>Docker-Installation</strong>: Docker Engine 20.10 oder
+höher</li>
+<li><strong>OpenShift-Installation</strong>: OpenShift-Cluster-Zugang
+mit entsprechenden Berechtigungen</li>
+<li><strong>Tomcat-Installation</strong>: Tomcat 9 oder höher</li>
+</ul>
+<h2 id="installation-als-jar-anwendung">Installation als
+JAR-Anwendung</h2>
+<p>Dies ist die einfachste Methode, um den ChatGPT Logger lokal oder auf
+einem Server zu installieren.</p>
+<h3 id="schritt-1-jar-datei-herunterladen">Schritt 1: JAR-Datei
+herunterladen</h3>
+<p>Laden Sie die neueste Version der JAR-Datei von der Release-Seite
+herunter:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://github.com/yourusername/chatgpt-logger/releases/download/v1.0.0/logger-1.0.0.jar <span class="at">-O</span> chatgpt-logger.jar</span></code></pre></div>
+<p>Alternativ können Sie das Repository klonen und die Anwendung selbst
+bauen:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Repository klonen</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/yourusername/chatgpt-logger.git</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> chatgpt-logger</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Mit Maven bauen</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> clean package <span class="at">-DskipTests</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># JAR-Datei befindet sich nun in target/logger-1.0.0.jar</span></span></code></pre></div>
+<h3 id="schritt-2-anwendung-starten">Schritt 2: Anwendung starten</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> chatgpt-logger.jar</span></code></pre></div>
+<p>Um die Anwendung mit einem benutzerdefinierten Profil oder
+Konfiguration zu starten:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> chatgpt-logger.jar <span class="at">--spring.profiles.active</span><span class="op">=</span>prod <span class="at">--server.port</span><span class="op">=</span>8080</span></code></pre></div>
+<h3 id="schritt-3-als-systemdienst-einrichten-optional">Schritt 3: Als
+Systemdienst einrichten (optional)</h3>
+<p>Für Ubuntu/Debian-basierte Systeme:</p>
+<ol type="1">
+<li>Erstellen Sie eine Servicedatei:</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nano /etc/systemd/system/chatgpt-logger.service</span></code></pre></div>
+<ol start="2" type="1">
+<li>Fügen Sie den folgenden Inhalt ein:</li>
+</ol>
+<pre><code>[Unit]
+Description=ChatGPT Logger
+After=network.target
+
+[Service]
+User=yourusername
+WorkingDirectory=/opt/chatgpt-logger
+ExecStart=/usr/bin/java -jar chatgpt-logger.jar
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<ol start="3" type="1">
+<li>Aktivieren und starten Sie den Dienst:</li>
+</ol>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable chatgpt-logger</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl start chatgpt-logger</span></code></pre></div>
+<h2 id="installation-mit-docker">Installation mit Docker</h2>
+<p>Die Docker-Installation bietet eine isolierte und konsistente
+Umgebung für die Anwendung.</p>
+<h3 id="schritt-1-docker-image-bauen-oder-herunterladen">Schritt 1:
+Docker-Image bauen oder herunterladen</h3>
+<p><strong>Option 1</strong>: Verwenden Sie das vorgefertigte Image
+(empfohlen):</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> pull yourusername/chatgpt-logger:latest</span></code></pre></div>
+<p><strong>Option 2</strong>: Image selbst bauen:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Repository klonen (falls noch nicht geschehen)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/yourusername/chatgpt-logger.git</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> chatgpt-logger</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Docker-Image bauen</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> chatgpt-logger:latest .</span></code></pre></div>
+<h3 id="schritt-2-container-starten">Schritt 2: Container starten</h3>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="dt">\</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--name</span> chatgpt-logger <span class="dt">\</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> 5000:8080 <span class="dt">\</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-v</span> /path/to/data:/opt/app-root/src/data <span class="dt">\</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  yourusername/chatgpt-logger:latest</span></code></pre></div>
+<p>Anpassungen: - <code>-p 5000:8080</code>: Ändert den externen Port
+nach Bedarf - <code>-v /path/to/data:/opt/app-root/src/data</code>: Pfad
+für persistente Daten</p>
+<h3 id="schritt-3-container-status-prüfen">Schritt 3: Container-Status
+prüfen</h3>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> ps <span class="kw">|</span> <span class="fu">grep</span> chatgpt-logger</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> logs chatgpt-logger</span></code></pre></div>
+<h3 id="schritt-4-mit-docker-compose-optional">Schritt 4: Mit Docker
+Compose (optional)</h3>
+<p>Erstellen Sie eine <code>docker-compose.yml</code>-Datei:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;3.8&#39;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">chatgpt-logger</span><span class="kw">:</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> yourusername/chatgpt-logger:latest</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> chatgpt-logger</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;5000:8080&quot;</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> ./data:/opt/app-root/src/data</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> SPRING_PROFILES_ACTIVE=prod</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span></code></pre></div>
+<p>Starten Sie die Anwendung mit Docker Compose:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker-compose</span> up <span class="at">-d</span></span></code></pre></div>
+<h2 id="installation-auf-openshift">Installation auf OpenShift</h2>
+<p>Der ChatGPT Logger kann auf OpenShift-Clustern bereitgestellt werden,
+was eine hochverfügbare und skalierbare Lösung bietet.</p>
+<h3 id="schritt-1-openshift-cli-einrichten">Schritt 1: OpenShift CLI
+einrichten</h3>
+<p>Installieren Sie die OpenShift CLI (<code>oc</code>) und melden Sie
+sich beim Cluster an:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> login <span class="op">&lt;</span>cluster-url<span class="op">&gt;</span> --token=<span class="op">&lt;</span>token<span class="op">&gt;</span></span></code></pre></div>
+<h3 id="schritt-2-projekt-erstellen-oder-auswählen">Schritt 2: Projekt
+erstellen oder auswählen</h3>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> new-project chatgpt-logger</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># oder</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> project existing-project</span></code></pre></div>
+<h3 id="schritt-3-openshift-ressourcen-bereitstellen">Schritt 3:
+OpenShift-Ressourcen bereitstellen</h3>
+<p>Verwenden Sie die mitgelieferten YAML-Dateien oder das
+Deployment-Skript:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mit Skript</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./openshift/deploy.sh</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># oder manuell</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> apply <span class="at">-f</span> openshift/deployment.yaml</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> apply <span class="at">-f</span> openshift/service.yaml</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> apply <span class="at">-f</span> openshift/route.yaml</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> apply <span class="at">-f</span> openshift/configmap.yaml</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> apply <span class="at">-f</span> openshift/pvc.yaml</span></code></pre></div>
+<h3 id="schritt-4-überprüfung-der-bereitstellung">Schritt 4: Überprüfung
+der Bereitstellung</h3>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> get pods</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">oc</span> get routes</span></code></pre></div>
+<p>Die Anwendung ist nun unter der generierten Route verfügbar.</p>
+<h2 id="installation-auf-tomcat-server">Installation auf
+Tomcat-Server</h2>
+<p>Für Umgebungen, die bereits Tomcat verwenden, kann der ChatGPT Logger
+als WAR-Datei bereitgestellt werden.</p>
+<h3 id="schritt-1-war-datei-erstellen">Schritt 1: WAR-Datei
+erstellen</h3>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/yourusername/chatgpt-logger.git</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> chatgpt-logger</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> clean package <span class="at">-P</span> tomcat</span></code></pre></div>
+<p>Die WAR-Datei befindet sich nun in
+<code>target/chatgpt-logger.war</code>.</p>
+<h3 id="schritt-2-war-datei-in-tomcat-bereitstellen">Schritt 2:
+WAR-Datei in Tomcat bereitstellen</h3>
+<p>Kopieren Sie die WAR-Datei in das Tomcat-Webapps-Verzeichnis:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> target/chatgpt-logger.war /path/to/tomcat/webapps/</span></code></pre></div>
+<p>Oder verwenden Sie die Tomcat Manager-Anwendung, um die WAR-Datei
+hochzuladen.</p>
+<h3 id="schritt-3-anwendungskonfiguration">Schritt 3:
+Anwendungskonfiguration</h3>
+<p>Erstellen Sie eine Datei <code>chatgpt-logger.properties</code> im
+Tomcat-Konfigurationsverzeichnis:</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> /path/to/tomcat/conf/chatgpt-logger.properties</span></code></pre></div>
+<p>Fügen Sie die notwendigen Konfigurationsparameter hinzu:</p>
+<pre class="properties"><code>spring.datasource.url=jdbc:h2:file:/path/to/data/chatgpt-logger-db
+spring.datasource.username=sa
+spring.datasource.password=password</code></pre>
+<h2 id="konfiguration-nach-der-installation">Konfiguration nach der
+Installation</h2>
+<p>Nach der Installation sollten Sie grundlegende
+Konfigurationseinstellungen anpassen.</p>
+<h3 id="konfigurationsdatei-erstellen">Konfigurationsdatei
+erstellen</h3>
+<p>Erstellen Sie eine <code>application.properties</code>-Datei im
+gleichen Verzeichnis wie die JAR-Datei oder an einem externen Pfad, der
+beim Start angegeben wird:</p>
+<pre class="properties"><code># Grundlegende Einstellungen
+server.port=5000
+spring.application.name=ChatGPT Logger
+
+# Datenbankeinstellungen
+spring.datasource.url=jdbc:h2:file:./data/chatgpt-logger-db
+spring.datasource.username=sa
+spring.datasource.password=secure_password
+spring.jpa.hibernate.ddl-auto=update
+
+# Logging
+logging.file.name=logs/chatgpt-logger.log
+logging.level.com.chatgpt.logger=INFO</code></pre>
+<h3
+id="anwendung-mit-der-benutzerdefinierten-konfiguration-starten">Anwendung
+mit der benutzerdefinierten Konfiguration starten</h3>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> chatgpt-logger.jar <span class="at">--spring.config.location</span><span class="op">=</span>file:/path/to/application.properties</span></code></pre></div>
+<h2 id="überprüfung-der-installation">Überprüfung der Installation</h2>
+<p>Nach erfolgreicher Installation sollten Sie die folgenden
+Überprüfungen durchführen:</p>
+<h3 id="web-oberfläche-prüfen">1. Web-Oberfläche prüfen</h3>
+<p>Öffnen Sie einen Browser und navigieren Sie zur Anwendungs-URL:</p>
+<ul>
+<li>Lokale Installation: <a
+href="http://localhost:5000">http://localhost:5000</a></li>
+<li>Docker oder OpenShift: Die entsprechende URL oder IP-Adresse mit
+Port</li>
+</ul>
+<h3 id="protokolldateien-überprüfen">2. Protokolldateien überprüfen</h3>
+<p>Prüfen Sie die Protokolldateien auf Fehler oder Warnungen:</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-f</span> logs/chatgpt-logger.log</span></code></pre></div>
+<h3 id="datenbankverbindung-testen">3. Datenbankverbindung testen</h3>
+<p>Prüfen Sie, ob die H2-Konsole erreichbar ist (falls aktiviert):</p>
+<pre><code>http://localhost:5000/h2-console</code></pre>
+<p>Verbindungsdaten: - JDBC URL:
+<code>jdbc:h2:file:./data/chatgpt-logger-db</code> - Benutzername:
+<code>sa</code> - Passwort: (Ihr Passwort)</p>
+<h3 id="api-endpunkte-testen">4. API-Endpunkte testen</h3>
+<p>Testen Sie die Grundfunktionalität der API:</p>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> http://localhost:5000/api/logs</span></code></pre></div>
+<h2 id="fehlerbehebung">Fehlerbehebung</h2>
+<h3 id="häufige-probleme-und-lösungen">Häufige Probleme und
+Lösungen</h3>
+<h4 id="anwendung-startet-nicht">Anwendung startet nicht</h4>
+<p><strong>Problem</strong>: Die Anwendung startet nicht, und es wird
+eine Fehlermeldung angezeigt.</p>
+<p><strong>Lösungen</strong>: 1. Prüfen Sie, ob Java korrekt installiert
+ist: <code>java -version</code> 2. Überprüfen Sie die Protokolldateien:
+<code>tail -f logs/chatgpt-logger.log</code> 3. Stellen Sie sicher, dass
+der ausgewählte Port verfügbar ist:
+<code>netstat -tulpn | grep 5000</code> 4. Überprüfen Sie die
+Berechtigungen für die Datenbankdateien: <code>ls -la data/</code></p>
+<h4 id="datenbankfehler">Datenbankfehler</h4>
+<p><strong>Problem</strong>: Die Anwendung kann nicht auf die Datenbank
+zugreifen.</p>
+<p><strong>Lösungen</strong>: 1. Prüfen Sie, ob der Datenbankpfad
+korrekt ist 2. Stellen Sie sicher, dass ausreichende
+Lese-/Schreibberechtigungen vorhanden sind 3. Überprüfen Sie, ob das
+Datenverzeichnis existiert und erstellen Sie es bei Bedarf</p>
+<h4 id="docker-probleme">Docker-Probleme</h4>
+<p><strong>Problem</strong>: Der Docker-Container startet nicht oder ist
+nicht erreichbar.</p>
+<p><strong>Lösungen</strong>: 1. Überprüfen Sie die Container-Logs:
+<code>docker logs chatgpt-logger</code> 2. Stellen Sie sicher, dass der
+Port weitergeleitet wird: <code>docker ps</code> 3. Überprüfen Sie, ob
+das Volume korrekt gemountet ist:
+<code>docker inspect chatgpt-logger</code></p>
+<h4 id="openshift-probleme">OpenShift-Probleme</h4>
+<p><strong>Problem</strong>: Die Anwendung wird auf OpenShift nicht
+korrekt bereitgestellt.</p>
+<p><strong>Lösungen</strong>: 1. Überprüfen Sie den Pod-Status:
+<code>oc get pods</code> 2. Schauen Sie in die Pod-Logs:
+<code>oc logs &lt;pod-name&gt;</code> 3. Überprüfen Sie die
+Route-Konfiguration: <code>oc get route chatgpt-logger -o yaml</code> 4.
+Stellen Sie sicher, dass das PVC korrekt gebunden ist:
+<code>oc get pvc</code></p>
+<h3 id="support-kontaktieren">Support kontaktieren</h3>
+<p>Wenn Sie weiterhin Probleme haben, kontaktieren Sie uns:</p>
+<ul>
+<li>Erstellen Sie ein Issue auf GitHub</li>
+<li>Senden Sie eine E-Mail an support@lopez.codes (nur bei kommerzieller
+Nutzung)</li>
+<li>Besuchen Sie das Support-Forum unter <a
+href="https://forum.lopez.codes">forum.lopez.codes</a></li>
+</ul>
+</body>
+</html>

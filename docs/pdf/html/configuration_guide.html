@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ChatGPT Logger - Configuration Guide</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ChatGPT Logger - Configuration Guide</h1>
+</header>
+<h1 id="chatgpt-logger---konfigurationsanleitung">ChatGPT Logger -
+Konfigurationsanleitung</h1>
+<h2 id="einführung">Einführung</h2>
+<p>Diese Anleitung beschreibt die verschiedenen
+Konfigurationsmöglichkeiten des ChatGPT Loggers. Sie erfahren, wie Sie
+die Anwendung optimal für Ihre Anforderungen anpassen können.</p>
+<h2 id="inhaltsverzeichnis">Inhaltsverzeichnis</h2>
+<ol type="1">
+<li><a href="#konfigurationsdateien">Konfigurationsdateien</a></li>
+<li><a href="#grundlegende-konfiguration">Grundlegende
+Konfiguration</a></li>
+<li><a href="#datenbankeinstellungen">Datenbankeinstellungen</a></li>
+<li><a href="#logging-konfiguration">Logging-Konfiguration</a></li>
+<li><a
+href="#web-server-konfiguration">Web-Server-Konfiguration</a></li>
+<li><a href="#profilbasierte-konfiguration">Profilbasierte
+Konfiguration</a></li>
+<li><a
+href="#sicherheitseinstellungen">Sicherheitseinstellungen</a></li>
+<li><a href="#performance-optimierung">Performance-Optimierung</a></li>
+<li><a href="#umgebungsvariablen">Umgebungsvariablen</a></li>
+<li><a href="#erweiterte-konfigurationen">Erweiterte
+Konfigurationen</a></li>
+</ol>
+<h2 id="konfigurationsdateien">Konfigurationsdateien</h2>
+<p>Der ChatGPT Logger verwendet das Spring Boot-Konfigurationssystem.
+Die Hauptkonfigurationsdateien sind:</p>
+<ul>
+<li><code>application.properties</code>: Hauptkonfigurationsdatei</li>
+<li><code>application-dev.properties</code>: Entwicklungsumgebung</li>
+<li><code>application-prod.properties</code>: Produktionsumgebung</li>
+<li><code>application-test.properties</code>: Testumgebung</li>
+<li><code>application-openshift.properties</code>:
+OpenShift-Umgebung</li>
+</ul>
+<p>Diese Dateien befinden sich im Verzeichnis
+<code>src/main/resources/</code> oder können extern im Startverzeichnis
+der Anwendung platziert werden.</p>
+<h2 id="grundlegende-konfiguration">Grundlegende Konfiguration</h2>
+<h3 id="anwendungsname-und-beschreibung">Anwendungsname und
+Beschreibung</h3>
+<pre class="properties"><code># Anwendungsname
+spring.application.name=ChatGPT Logger
+
+# Anwendungsbeschreibung (für Actuator)
+info.app.description=ChatGPT Interaction Logger
+info.app.version=1.0.0</code></pre>
+<h3 id="standardsprache-und-zeitzone">Standardsprache und Zeitzone</h3>
+<pre class="properties"><code># Standardsprache
+spring.web.locale=de
+
+# Zeitzone
+spring.jackson.time-zone=Europe/Berlin</code></pre>
+<h2 id="datenbankeinstellungen">Datenbankeinstellungen</h2>
+<p>Der ChatGPT Logger verwendet standardmäßig eine H2-Datenbank.</p>
+<h3 id="grundkonfiguration">Grundkonfiguration</h3>
+<pre class="properties"><code># H2-Datenbank-Konfiguration
+spring.datasource.url=jdbc:h2:file:./data/chatgpt-logger-db
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=password
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect</code></pre>
+<h3 id="jpa-einstellungen">JPA-Einstellungen</h3>
+<pre class="properties"><code># Schema-Generierung
+spring.jpa.hibernate.ddl-auto=update
+
+# SQL-Logging
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.format_sql=true
+
+# Batchverarbeitung für bessere Performance
+spring.jpa.properties.hibernate.jdbc.batch_size=20
+spring.jpa.properties.hibernate.order_inserts=true
+spring.jpa.properties.hibernate.order_updates=true</code></pre>
+<h3 id="h2-konsolen-zugriff">H2-Konsolen-Zugriff</h3>
+<pre class="properties"><code># H2-Konsole aktivieren/deaktivieren
+spring.h2.console.enabled=true
+
+# Pfad zur H2-Konsole
+spring.h2.console.path=/h2-console
+
+# Auf alle Interfaces binden (Vorsicht in Produktionsumgebungen!)
+spring.h2.console.settings.web-allow-others=false</code></pre>
+<h2 id="logging-konfiguration">Logging-Konfiguration</h2>
+<h3 id="log-level">Log-Level</h3>
+<pre class="properties"><code># Root-Level (übergreifendes Log-Level)
+logging.level.root=INFO
+
+# Paket-spezifische Log-Level
+logging.level.com.chatgpt.logger=DEBUG
+logging.level.org.springframework=WARN
+logging.level.org.hibernate=ERROR</code></pre>
+<h3 id="log-datei">Log-Datei</h3>
+<pre class="properties"><code># Log in Datei schreiben
+logging.file.name=logs/chatgpt-logger.log
+
+# Maximale Dateigröße
+logging.file.max-size=10MB
+
+# Maximale Anzahl an Backup-Dateien
+logging.file.max-history=10
+
+# Log-Pattern für Dateien
+logging.pattern.file=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</code></pre>
+<h3 id="log-rotation">Log-Rotation</h3>
+<p>Für eine erweiterte Log-Rotation können Sie Logback direkt
+konfigurieren. Erstellen Sie eine Datei
+<code>src/main/resources/logback-spring.xml</code>:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span><span class="ot"> version=</span><span class="st">&quot;1.0&quot;</span><span class="ot"> encoding=</span><span class="st">&quot;UTF-8&quot;</span><span class="fu">?&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">configuration</span>&gt;</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">include</span><span class="ot"> resource=</span><span class="st">&quot;org/springframework/boot/logging/logback/base.xml&quot;</span>/&gt;</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">appender</span><span class="ot"> name=</span><span class="st">&quot;ROLLING-FILE&quot;</span><span class="ot"> class=</span><span class="st">&quot;ch.qos.logback.core.rolling.RollingFileAppender&quot;</span>&gt;</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">file</span>&gt;logs/chatgpt-logger.log&lt;/<span class="kw">file</span>&gt;</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">rollingPolicy</span><span class="ot"> class=</span><span class="st">&quot;ch.qos.logback.core.rolling.TimeBasedRollingPolicy&quot;</span>&gt;</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">fileNamePattern</span>&gt;logs/chatgpt-logger.%d{yyyy-MM-dd}.log&lt;/<span class="kw">fileNamePattern</span>&gt;</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">maxHistory</span>&gt;30&lt;/<span class="kw">maxHistory</span>&gt;</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">rollingPolicy</span>&gt;</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">encoder</span>&gt;</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">pattern</span>&gt;%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n&lt;/<span class="kw">pattern</span>&gt;</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">encoder</span>&gt;</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">appender</span>&gt;</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">root</span><span class="ot"> level=</span><span class="st">&quot;INFO&quot;</span>&gt;</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">appender-ref</span><span class="ot"> ref=</span><span class="st">&quot;ROLLING-FILE&quot;</span> /&gt;</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">root</span>&gt;</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">logger</span><span class="ot"> name=</span><span class="st">&quot;com.chatgpt.logger&quot;</span><span class="ot"> level=</span><span class="st">&quot;DEBUG&quot;</span><span class="ot"> additivity=</span><span class="st">&quot;false&quot;</span>&gt;</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">appender-ref</span><span class="ot"> ref=</span><span class="st">&quot;ROLLING-FILE&quot;</span> /&gt;</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">appender-ref</span><span class="ot"> ref=</span><span class="st">&quot;CONSOLE&quot;</span> /&gt;</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">logger</span>&gt;</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">configuration</span>&gt;</span></code></pre></div>
+<h2 id="web-server-konfiguration">Web-Server-Konfiguration</h2>
+<h3 id="grundlegende-server-einstellungen">Grundlegende
+Server-Einstellungen</h3>
+<pre class="properties"><code># Server-Port
+server.port=5000
+
+# Server auf alle Interfaces binden
+server.address=0.0.0.0
+
+# Kontextpfad (z.B. für Deployment unter /chatgpt)
+server.servlet.context-path=/
+
+# Session-Timeout (in Minuten)
+server.servlet.session.timeout=30m</code></pre>
+<h3 id="kompression">Kompression</h3>
+<pre class="properties"><code># HTTP-Kompression aktivieren
+server.compression.enabled=true
+
+# MIME-Typen, die komprimiert werden sollen
+server.compression.mime-types=application/json,application/xml,text/html,text/xml,text/plain
+
+# Mindestgröße für Kompression
+server.compression.min-response-size=2048</code></pre>
+<h3 id="verschlüsselung-ssltls">Verschlüsselung (SSL/TLS)</h3>
+<pre class="properties"><code># SSL aktivieren
+server.ssl.enabled=true
+
+# Keystore-Konfiguration
+server.ssl.key-store=classpath:keystore.p12
+server.ssl.key-store-password=your-keystore-password
+server.ssl.key-store-type=PKCS12
+server.ssl.key-alias=tomcat
+
+# SSL-Port
+server.port=8443</code></pre>
+<h2 id="profilbasierte-konfiguration">Profilbasierte Konfiguration</h2>
+<p>Spring Boot unterstützt verschiedene Profile für unterschiedliche
+Umgebungen.</p>
+<h3 id="profil-aktivieren">Profil aktivieren</h3>
+<p>Beim Start der Anwendung:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> logger-1.0-SNAPSHOT.jar <span class="at">--spring.profiles.active</span><span class="op">=</span>prod</span></code></pre></div>
+<p>Oder in der <code>application.properties</code>:</p>
+<pre class="properties"><code>spring.profiles.active=prod</code></pre>
+<h3 id="profilspezifische-eigenschaften">Profilspezifische
+Eigenschaften</h3>
+<p>Um Eigenschaften nur für bestimmte Profile zu definieren, verwenden
+Sie separate Dateien wie <code>application-prod.properties</code> oder
+spezifizieren Sie die Eigenschaften direkt im Code.</p>
+<h3 id="beispiel-produktionseinstellungen">Beispiel:
+Produktionseinstellungen</h3>
+<p><code>application-prod.properties</code>:</p>
+<pre class="properties"><code># Keine H2-Konsole in Produktion
+spring.h2.console.enabled=false
+
+# Niedrigeres Log-Level
+logging.level.root=WARN
+logging.level.com.chatgpt.logger=INFO
+
+# Performance-Optimierungen
+spring.jpa.show-sql=false</code></pre>
+<h2 id="sicherheitseinstellungen">Sicherheitseinstellungen</h2>
+<h3 id="cors-konfiguration">CORS-Konfiguration</h3>
+<pre class="properties"><code># CORS aktivieren
+spring.web.cors.enabled=true
+
+# Erlaubte Origins
+spring.web.cors.allowed-origins=https://your-frontend-domain.com
+
+# Erlaubte Methoden
+spring.web.cors.allowed-methods=GET,POST,PUT,DELETE
+
+# Erlaubte Header
+spring.web.cors.allowed-headers=Authorization,Content-Type</code></pre>
+<h3 id="content-security-policy-csp">Content Security Policy (CSP)</h3>
+<p>Kann durch einen Filter konfiguriert werden. In Ihrer
+<code>WebConfig</code>-Klasse:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> WebConfig <span class="kw">implements</span> WebMvcConfigurer <span class="op">{</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> FilterRegistrationBean<span class="op">&lt;</span><span class="bu">Filter</span><span class="op">&gt;</span> <span class="fu">contentSecurityPolicyFilter</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        FilterRegistrationBean<span class="op">&lt;</span><span class="bu">Filter</span><span class="op">&gt;</span> registrationBean <span class="op">=</span> <span class="kw">new</span> FilterRegistrationBean<span class="op">&lt;&gt;();</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        registrationBean<span class="op">.</span><span class="fu">setFilter</span><span class="op">((</span>request<span class="op">,</span> response<span class="op">,</span> chain<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>            HttpServletResponse httpResponse <span class="op">=</span> <span class="op">(</span>HttpServletResponse<span class="op">)</span> response<span class="op">;</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>            httpResponse<span class="op">.</span><span class="fu">setHeader</span><span class="op">(</span><span class="st">&quot;Content-Security-Policy&quot;</span><span class="op">,</span> </span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;;&quot;</span><span class="op">);</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>            chain<span class="op">.</span><span class="fu">doFilter</span><span class="op">(</span>request<span class="op">,</span> response<span class="op">);</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">});</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>        registrationBean<span class="op">.</span><span class="fu">addUrlPatterns</span><span class="op">(</span><span class="st">&quot;/*&quot;</span><span class="op">);</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> registrationBean<span class="op">;</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h2 id="performance-optimierung">Performance-Optimierung</h2>
+<h3 id="caching-konfiguration">Caching-Konfiguration</h3>
+<pre class="properties"><code># Thymeleaf-Cache in Produktion aktivieren
+spring.thymeleaf.cache=true
+
+# HTTP-Caching-Header
+spring.web.resources.cache.cachecontrol.max-age=3600
+spring.web.resources.cache.cachecontrol.cache-public=true
+
+# JPA-Caching
+spring.jpa.properties.hibernate.cache.use_second_level_cache=true
+spring.jpa.properties.hibernate.cache.region.factory_class=org.hibernate.cache.jcache.JCacheRegionFactory</code></pre>
+<h3 id="jvm-einstellungen">JVM-Einstellungen</h3>
+<p>Diese werden als JVM-Parameter beim Start der Anwendung
+übergeben:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-Xms512m</span> <span class="at">-Xmx1024m</span> <span class="at">-XX:+UseG1GC</span> <span class="at">-jar</span> logger-1.0-SNAPSHOT.jar</span></code></pre></div>
+<p>Die wichtigsten Parameter: - <code>-Xms</code>: Anfängliche
+Heap-Größe - <code>-Xmx</code>: Maximale Heap-Größe -
+<code>-XX:+UseG1GC</code>: Garbage-Collector-Algorithmus</p>
+<h2 id="umgebungsvariablen">Umgebungsvariablen</h2>
+<p>Anstatt Konfigurationen in Dateien zu definieren, können Sie auch
+Umgebungsvariablen verwenden:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">SERVER_PORT</span><span class="op">=</span>8080</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">SPRING_DATASOURCE_PASSWORD</span><span class="op">=</span>secure_password</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">SPRING_PROFILES_ACTIVE</span><span class="op">=</span>prod</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> logger-1.0-SNAPSHOT.jar</span></code></pre></div>
+<p>Die Umgebungsvariablen überschreiben die Einstellungen in den
+Properties-Dateien.</p>
+<h2 id="erweiterte-konfigurationen">Erweiterte Konfigurationen</h2>
+<h3 id="benutzerdefinierte-banner">Benutzerdefinierte Banner</h3>
+<p>Erstellen Sie eine Datei <code>src/main/resources/banner.txt</code>
+mit ASCII-Art oder Text, der beim Start angezeigt werden soll:</p>
+<pre><code>   ____   _           _    ____ ____ _____   _
+  / ___| | |__   __ _| |_ / ___|  _ \_   _| | |    ___   __ _  __ _  ___ _ __
+ | |     | &#39;_ \ / _` | __| |  _| |_) || |   | |   / _ \ / _` |/ _` |/ _ \ &#39;__|
+ | |___  | | | | (_| | |_| |_| |  __/ | |   | |__| (_) | (_| | (_| |  __/ |
+  \____| |_| |_|\__,_|\__|\____|_|    |_|   |_____\___/ \__, |\__, |\___|_|
+                                                        |___/ |___/</code></pre>
+<h3 id="actuator-konfiguration">Actuator-Konfiguration</h3>
+<p>Spring Boot Actuator bietet Endpunkte für das Monitoring:</p>
+<pre class="properties"><code># Actuator aktivieren
+management.endpoints.web.exposure.include=health,info,metrics,prometheus
+management.endpoint.health.show-details=always
+
+# Anwendungsinformationen
+info.app.name=ChatGPT Logger
+info.app.description=Application for logging ChatGPT interactions
+info.app.version=1.0.0
+info.app.license=Lopez.codes License</code></pre>
+<h3 id="internationalisierung-i18n">Internationalisierung (i18n)</h3>
+<pre class="properties"><code># Standardsprache
+spring.web.locale=de
+
+# Nachrichtendateien
+spring.messages.basename=i18n/messages
+
+# Encoding
+spring.messages.encoding=UTF-8
+
+# Cache-Lifetime in Sekunden (-1 = immer cachen)
+spring.messages.cache-duration=3600</code></pre>
+<p>Erstellen Sie dann Nachrichtendateien: -
+<code>src/main/resources/i18n/messages.properties</code> (Default) -
+<code>src/main/resources/i18n/messages_de.properties</code> (Deutsch) -
+<code>src/main/resources/i18n/messages_en.properties</code>
+(Englisch)</p>
+</body>
+</html>

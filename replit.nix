@@ -1,5 +1,6 @@
 {pkgs}: {
   deps = [
+    pkgs.pandoc
     pkgs.xterm
     pkgs.xorg.xinit
     pkgs.fluxbox
