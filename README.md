@@ -1,3 +1,5 @@
+
+
 # ChatGPT Logger
 
 Eine professionelle Java-Anwendung zum Protokollieren und Verwalten von ChatGPT-Interaktionen.
@@ -48,6 +50,8 @@ Die vollständige Dokumentation finden Sie im [docs](docs) Verzeichnis:
 - [API-Dokumentation](docs/pdf/api_documentation.md)
 - [Entwickleranleitung](docs/pdf/development_guide.md)
 - [Deployment-Anleitung](docs/pdf/deployment_guide.md)
+
+Alle Dokumentationen sind zusätzlich als HTML-Dateien im Verzeichnis [docs/pdf/html](docs/pdf/html) verfügbar.
 
 ## Entwicklung
 
